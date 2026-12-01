@@ -1,0 +1,15 @@
+# إعدادات النشر على Netlify — Codex Academy Store (Next.js 15 App Router)
+
+[build]
+  # نتجنّب السكربت المحلي scripts/run-next.mjs (المخصّص لـ SWC WASM محلياً)
+  # ونستخدم أمر Next.js القياسي مباشرة على بيئة Netlify (Linux)
+  command = "next build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Next.js Runtime الرسمي: يدعم App Router و ISR (revalidate) والـ Server Components
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
