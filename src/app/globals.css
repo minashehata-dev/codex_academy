@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #0a0d12;
+  color: #e7e5e4;
+  background-image:
+    radial-gradient(52rem 40rem at 88% -12%, rgba(34, 199, 155, 0.30), transparent 58%),
+    radial-gradient(46rem 38rem at 6% 2%, rgba(15, 158, 134, 0.26), transparent 60%),
+    radial-gradient(60rem 46rem at 50% 108%, rgba(99, 231, 183, 0.20), transparent 62%),
+    linear-gradient(180deg, #0a0d12 0%, #0b100f 55%, #090c11 100%);
+  background-attachment: fixed;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* إبراز واضح للعناصر عند التنقل بالكيبورد */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #4fc6b8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(52, 179, 165, 0.28);
+  color: #f5f4f2;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0d12;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a323a;
+  border: 2px solid #0a0d12;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #39434e;
+}
+
+/* تمركز نص الأزرار رأسياً وأفقياً بشكل موحّد في كل التطبيق */
+@layer base {
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@layer components {
+  /* نص بتدرّج الهوية */
+  .text-gradient {
+    background-image: linear-gradient(120deg, #7DEFC4 0%, #34DDA8 44%, #12B893 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* حدود متدرّجة أنيقة (mint حيّ) */
+  .border-gradient {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#111519, #111519) padding-box,
+      linear-gradient(135deg, rgba(34, 199, 155, 0.8), rgba(99, 231, 183, 0.55)) border-box;
+  }
+
+  /* سطح زجاجي بلمعان خفيف أعلى العنصر */
+  .surface {
+    background-image:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 46%);
+  }
+
+  /* شبكة خفيفة للخلفية */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+/* شريط علوي/سفلي رقيق متدرّج */
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+}

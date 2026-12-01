@@ -1,0 +1,122 @@
+import type { Metadata, Viewport } from "next";
+import { Cairo } from "next/font/google";
+import { AuthProvider } from "@/context/AuthContext";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { PLAY_STORE_URL } from "@/lib/auth-errors";
+import "./globals.css";
+const cairo = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-cairo",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://codexacademy.store"),
+  title: {
+    default: "Codex Academy Store | متجر ومعرض الكورسات البرمجية",
+    template: "%s | Codex Academy Store",
+  },
+  description:
+    "تصفح جميع الكورسات البرمجية والمسارات التعليمية المعتمدة من منصة Codex Academy. استعرض تفاصيل الدورات، المناهج، الأسعار، وحالة اشتراكك بسهولة.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
+  keywords: [
+    "Codex Academy",
+    "كوديكس أكاديمي",
+    "كورسات برمجة",
+    "تعلم البرمجة",
+    "Flutter",
+    "Next.js",
+    "Python",
+    "مسارات برمجية",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "ar_EG",
+    siteName: "Codex Academy Store",
+    title: "Codex Academy Store | متجر ومعرض الكورسات البرمجية",
+    description:
+      "استعرض أحدث الكورسات والمسارات البرمجية في منصة Codex Academy وتابع تفاصيل المناهج واشتراكاتك.",
+    images: ["/logo.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Codex Academy Store | متجر ومعرض الكورسات البرمجية",
+    description:
+      "استعرض أحدث الكورسات والمسارات البرمجية في منصة Codex Academy.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0d12",
+  colorScheme: "dark",
+};
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://codexacademy.store";
+
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Codex Academy",
+      url: siteUrl,
+      logo: `${siteUrl}/logo.png`,
+      sameAs: [PLAY_STORE_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Codex Academy Store",
+      inLanguage: "ar",
+      publisher: { "@id": `${siteUrl}/#organization` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: {
+          "@type": "EntryPoint",
+          urlTemplate: `${siteUrl}/courses?q={search_term_string}`,
+        },
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ar" dir="rtl" className={cairo.variable}>
+      <body className="font-cairo antialiased text-stone-100 min-h-screen flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <AuthProvider>
+          <div className="flex flex-col min-h-screen overflow-x-clip">
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </div>
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}
