@@ -331,7 +331,7 @@ export default async function HomePage() {
                 <Link
                   key={track.docId}
                   href={`/courses?q=${encodeURIComponent(track.name)}`}
-                  className="group rounded-2xl border border-white/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 hover:border-white/[0.14] hover:-translate-y-1 transition-all duration-300"
+                  className="rounded-2xl border border-white/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 transition-colors"
                 >
                   <div className="h-36 bg-ink-800 overflow-hidden">
                     {track.image && (
@@ -339,7 +339,7 @@ export default async function HomePage() {
                         src={track.image}
                         alt={track.name}
                         loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        className="w-full h-full object-cover"
                       />
                     )}
                   </div>

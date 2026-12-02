@@ -48,7 +48,7 @@ export default async function TracksPage() {
               <Link
                 key={track.docId}
                 href={`/courses?q=${encodeURIComponent(track.name)}`}
-                className="group rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 hover:border-white/[0.14] hover:-translate-y-1 transition-all duration-300"
+                className="rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition-colors"
               >
                 <div className="relative h-40 bg-ink-800 overflow-hidden">
                   {track.image && (
@@ -57,7 +57,7 @@ export default async function TracksPage() {
                       alt={track.name}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                      className="object-cover"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />
