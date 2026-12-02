@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { Heart, Lock, ChevronLeft, ChevronDown, Clock, PlayCircle, Eye, Share2 } from "lucide-react";
 import { CourseItem } from "@/lib/types";
-import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import { useAuth } from "@/context/AuthContext";
 
 export default function CourseDetailClient({ course }: { course: CourseItem }) {
-  const { user, subscribedIds, favoriteIds, toggleFavorite } = useAuth();
+  const { subscribedIds, favoriteIds, toggleFavorite } = useAuth();
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [expandedDesc, setExpandedDesc] = useState(false);
 
@@ -16,10 +15,6 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
     subscribedIds.has(course.id) || subscribedIds.has(course.docId);
   const isFavorited =
     favoriteIds.has(course.id) || favoriteIds.has(course.docId);
-
-  const priceNum = Number(course.price);
-  const isFree =
-    !course.price || course.price === "0" || course.price === "0.0" || priceNum === 0;
 
   const handleFav = async () => {
     const res = await toggleFavorite(course.id);
@@ -64,8 +59,8 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
         <span className="text-stone-300 truncate max-w-[60vw]">{course.name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
-        <div className="lg:col-span-2 space-y-10">
+      <div className="grid grid-cols-1 gap-10 items-start">
+        <div className="space-y-10">
           <div>
             {course.image && (
               <div className="h-56 sm:h-72 lg:h-80 w-full rounded-2xl overflow-hidden mb-6 relative border-gradient shadow-card">
@@ -195,43 +190,6 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
             )}
           </div>
         </div>
-
-        <aside className="relative overflow-hidden rounded-2xl border-gradient p-6 space-y-5 lg:sticky lg:top-24 shadow-card">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-16 left-0 h-32 w-48 rounded-full bg-brand-gradient opacity-[0.3] blur-3xl"
-          />
-          <div className="relative">
-            <p className="text-sm text-stone-500">السعر</p>
-            <p className="text-3xl font-bold text-gradient mt-1 tracking-tight">
-              {isFree ? "مجاني" : `${course.price} ج.م`}
-            </p>
-          </div>
-
-          <p className="relative text-sm text-stone-500 leading-7">
-            {isSubscribed
-              ? "الكورس مفعّل على حسابك. المشاهدة من تطبيق Codex Academy."
-              : "الشراء والمشاهدة من التطبيق. الموقع لعرض التفاصيل فقط."}
-          </p>
-
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative inline-flex items-center justify-center w-full py-3 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 transition shadow-glow-brand"
-          >
-            {isSubscribed ? "فتح التطبيق" : "الاشتراك من التطبيق"}
-          </a>
-
-          {!user && (
-            <p className="text-sm text-stone-500 text-center">
-              مشترك؟{" "}
-              <Link href="/login" className="text-brand-300 hover:underline">
-                سجّل الدخول
-              </Link>
-            </p>
-          )}
-        </aside>
       </div>
     </div>
   );

@@ -1,8 +1,8 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getFrameworksServer } from "@/lib/firestore-server";
+import GradientHoverLink from "@/components/GradientHoverLink";
 
 export const revalidate = 300;
 
@@ -45,7 +45,7 @@ export default async function TracksPage() {
               Number(track.price) === 0;
 
             return (
-              <Link
+              <GradientHoverLink
                 key={track.docId}
                 href={`/courses?q=${encodeURIComponent(track.name)}`}
                 className="rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition-colors"
@@ -73,7 +73,7 @@ export default async function TracksPage() {
                     {track.description}
                   </p>
                 </div>
-              </Link>
+              </GradientHoverLink>
             );
           })}
         </div>

@@ -1,11 +1,11 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { Heart, PlayCircle, Clock } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { useAuth } from "@/context/AuthContext";
+import GradientHoverLink from "./GradientHoverLink";
 
 interface CourseCardProps {
   course: CourseItem;
@@ -37,9 +37,9 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
     !course.instructorImage.includes("photo-1534528741775");
 
   return (
-    <Link
+    <GradientHoverLink
       href={`/courses/${encodeURIComponent(course.id)}`}
-      className="relative flex flex-col rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 hover-gradient-ring hover:shadow-[0_18px_44px_-26px_rgba(34,199,155,.65)] transition duration-300"
+      className="flex flex-col rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition duration-300"
     >
       <div className="relative h-44 w-full bg-ink-800 overflow-hidden">
         {course.image ? (
@@ -82,7 +82,6 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
       </div>
 
       <div className="p-4 flex-1 flex flex-col gap-2">
-        <div aria-hidden className="h-px w-full bg-hairline-gradient opacity-70" />
         <h3 className="font-semibold text-stone-50 text-[15px] leading-6 line-clamp-2">
           {course.name}
         </h3>
@@ -111,6 +110,6 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
           )}
         </div>
       </div>
-    </Link>
+    </GradientHoverLink>
   );
 }
