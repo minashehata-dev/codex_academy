@@ -356,7 +356,7 @@ export default async function HomePage() {
       )}
 
       {/* الأسئلة الشائعة */}
-      <section className="mt-16 mb-6 space-y-5">
+      <section id="faq" className="mt-16 mb-6 space-y-5 scroll-mt-24">
         <div>
           <p className="text-xs font-semibold text-gradient mb-1.5">
             أسئلة متكرّرة

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getFrameworksServer } from "@/lib/firestore-server";
 
@@ -51,11 +52,12 @@ export default async function TracksPage() {
               >
                 <div className="relative h-40 bg-ink-800 overflow-hidden">
                   {track.image && (
-                    <img
+                    <Image
                       src={track.image}
                       alt={track.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />

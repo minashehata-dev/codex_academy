@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Heart, PlayCircle, Clock } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { useAuth } from "@/context/AuthContext";
@@ -42,11 +43,12 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
     >
       <div className="relative h-44 w-full bg-ink-800 overflow-hidden">
         {course.image ? (
-          <img
+          <Image
             src={course.image}
             alt={course.name}
-            loading="lazy"
-            className="w-full h-full object-cover"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-stone-500 text-sm">
@@ -99,10 +101,11 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
             {course.time || "مرن"}
           </span>
           {hasValidInstructorImg && (
-            <img
+            <Image
               src={course.instructorImage}
               alt=""
-              loading="lazy"
+              width={24}
+              height={24}
               className="w-6 h-6 rounded-full object-cover ring-1 ring-white/10 ms-auto"
             />
           )}

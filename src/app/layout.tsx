@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
+import Script from "next/script";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import "./globals.css";
 const cairo = Cairo({
@@ -65,6 +68,8 @@ export const viewport: Viewport = {
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://codexacademy.store";
 
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
 const organizationLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -114,8 +119,21 @@ export default function RootLayout({
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />
+            <BackToTop />
           </div>
         </AuthProvider>
+        <ServiceWorkerRegister />
+        {gaId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', '${gaId}');`}
+            </Script>
+          </>
+        )}
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
 import { SliderBanner } from "@/lib/types";
 
@@ -24,10 +25,13 @@ export default function SliderCarousel({ banners }: { banners: SliderBanner[] })
     <div className="relative rounded-2xl overflow-hidden border-gradient bg-ink-850">
       <div className="relative h-64 sm:h-72 lg:h-80 w-full">
         {current.image && (
-          <img
+          <Image
             src={current.image}
             alt={current.name}
-            className="w-full h-full object-cover"
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover"
+            priority
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent flex items-end p-5 sm:p-6">

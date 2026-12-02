@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Heart, Lock, ChevronLeft, Clock, PlayCircle, Eye } from "lucide-react";
+import { Heart, Lock, ChevronLeft, ChevronDown, Clock, PlayCircle, Eye, Share2 } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import { useAuth } from "@/context/AuthContext";
@@ -10,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 export default function CourseDetailClient({ course }: { course: CourseItem }) {
   const { user, subscribedIds, favoriteIds, toggleFavorite } = useAuth();
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [expandedDesc, setExpandedDesc] = useState(false);
 
   const isSubscribed =
     subscribedIds.has(course.id) || subscribedIds.has(course.docId);
@@ -25,6 +26,21 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
     if (res.message) {
       setToastMsg(res.message);
       setTimeout(() => setToastMsg(null), 3000);
+    }
+  };
+
+  const handleShare = async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    try {
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({ title: course.name, text: course.description, url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setToastMsg("تم نسخ رابط الكورس");
+      setTimeout(() => setToastMsg(null), 3000);
+    } catch {
+      // ألغى المستخدم المشاركة أو فشل النسخ
     }
   };
 
@@ -71,23 +87,50 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
               <h1 className="text-2xl sm:text-3xl font-bold text-stone-50 leading-snug tracking-tight">
                 {course.name}
               </h1>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  onClick={handleShare}
+                  className="p-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-400 hover:text-stone-100 hover:bg-white/[0.06] transition-colors"
+                  title="مشاركة الكورس"
+                  aria-label="مشاركة الكورس"
+                >
+                  <Share2 className="w-5 h-5" />
+                </button>
+                <button
+                  onClick={handleFav}
+                  className="p-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-400 hover:text-stone-100 hover:bg-white/[0.06] transition-colors"
+                  title="إضافة للمفضلة"
+                  aria-label="إضافة للمفضلة"
+                >
+                  <Heart
+                    className={`w-5 h-5 ${
+                      isFavorited ? "fill-rose-400 text-rose-400" : ""
+                    }`}
+                  />
+                </button>
+              </div>
+            </div>
+
+            <p
+              className={`mt-4 text-base text-stone-400 leading-8 whitespace-pre-line ${
+                expandedDesc ? "" : "line-clamp-4"
+              }`}
+            >
+              {course.description}
+            </p>
+            {course.description.length > 220 && (
               <button
-                onClick={handleFav}
-                className="p-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-400 hover:text-stone-100 hover:bg-white/[0.06] transition-colors shrink-0"
-                title="إضافة للمفضلة"
-                aria-label="إضافة للمفضلة"
+                onClick={() => setExpandedDesc((v) => !v)}
+                className="mt-2 inline-flex items-center gap-1 text-sm text-brand-300 hover:text-brand-200 transition-colors"
               >
-                <Heart
-                  className={`w-5 h-5 ${
-                    isFavorited ? "fill-rose-400 text-rose-400" : ""
+                {expandedDesc ? "عرض أقل" : "اقرأ المزيد"}
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform ${
+                    expandedDesc ? "rotate-180" : ""
                   }`}
                 />
               </button>
-            </div>
-
-            <p className="mt-4 text-base text-stone-400 leading-8 whitespace-pre-line">
-              {course.description}
-            </p>
+            )}
 
             <dl className="mt-6 flex flex-wrap gap-3 text-sm">
               <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-ink-850/60 px-3.5 py-2">
@@ -124,33 +167,31 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
                 قائمة الدروس هتتضاف قريباً.
               </p>
             ) : (
-              <ol className="rounded-2xl border border-white/[0.07] bg-ink-850/50 surface overflow-hidden divide-y divide-white/[0.05]">
+              <div className="rounded-2xl border border-white/[0.07] bg-ink-850/50 surface overflow-hidden divide-y divide-white/[0.05]">
                 {course.lessons.map((lesson, idx) => (
-                  <li
-                    key={`${lesson.title}-${idx}`}
-                    className="px-4 py-3.5 flex items-start justify-between gap-3 hover:bg-white/[0.02] transition-colors"
-                  >
-                    <div className="min-w-0 flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-white/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0 mt-0.5">
+                  <details key={`${lesson.title}-${idx}`} className="group">
+                    <summary className="flex items-center gap-3 px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-white/[0.02] transition-colors">
+                      <span className="w-6 h-6 rounded-lg bg-white/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0">
                         {idx + 1}
                       </span>
-                      <div className="min-w-0">
-                        <div className="text-sm text-stone-200">
-                          {lesson.title}
-                        </div>
-                        {lesson.description && (
-                          <p className="text-xs text-stone-500 mt-1 line-clamp-2">
-                            {lesson.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    {!isSubscribed && (
-                      <Lock className="w-3.5 h-3.5 text-stone-600 shrink-0 mt-1.5" />
+                      <span className="text-sm text-stone-200 flex-1">
+                        {lesson.title}
+                      </span>
+                      {!isSubscribed && (
+                        <Lock className="w-3.5 h-3.5 text-stone-600 shrink-0" />
+                      )}
+                      {lesson.description && (
+                        <ChevronDown className="w-4 h-4 text-stone-500 shrink-0 transition-transform group-open:rotate-180" />
+                      )}
+                    </summary>
+                    {lesson.description && (
+                      <p className="px-4 pb-4 text-xs text-stone-500 leading-6">
+                        {lesson.description}
+                      </p>
                     )}
-                  </li>
+                  </details>
                 ))}
-              </ol>
+              </div>
             )}
           </div>
         </div>

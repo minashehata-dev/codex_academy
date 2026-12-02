@@ -38,6 +38,9 @@ export default function Footer() {
             <Link href="/my-courses" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
               كورساتي
             </Link>
+            <Link href="/contact" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
+              تواصل معنا
+            </Link>
           </div>
 
           <div className="text-sm">
