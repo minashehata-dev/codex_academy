@@ -10,7 +10,8 @@ import {
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { Eye, EyeOff } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
-import { getArabicAuthError } from "@/lib/auth-errors";
+import { getAuthErrorKey } from "@/lib/auth-errors";
+import { useI18n } from "@/context/LocaleContext";
 
 const EMAILJS_SERVICE_ID = "service_980t32u";
 const EMAILJS_TEMPLATE_ID = "template_cbk47ub";
@@ -18,6 +19,7 @@ const EMAILJS_PUBLIC_KEY = "ktMt8cubake8JZzfP";
 
 export default function SignupPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -49,10 +51,10 @@ export default function SignupPage() {
     if (/[0-9]/.test(pwd)) score += 15;
     if (/[!@#$%^&*(),.?":{}|<>]/.test(pwd)) score += 10;
 
-    if (score <= 25) return { score, label: "ضعيفة", color: "bg-rose-500" };
-    if (score <= 50) return { score, label: "متوسطة", color: "bg-amber-500" };
-    if (score <= 75) return { score, label: "جيدة", color: "bg-indigo-500" };
-    return { score: 100, label: "قوية", color: "bg-emerald-500" };
+    if (score <= 25) return { score, label: t("signup.strengthWeak"), color: "bg-rose-500" };
+    if (score <= 50) return { score, label: t("signup.strengthMedium"), color: "bg-amber-500" };
+    if (score <= 75) return { score, label: t("signup.strengthGood"), color: "bg-indigo-500" };
+    return { score: 100, label: t("signup.strengthStrong"), color: "bg-emerald-500" };
   };
 
   const strength = getPasswordStrength(password);
@@ -84,13 +86,13 @@ export default function SignupPage() {
     });
 
     if (!res.ok) {
-      throw new Error("فشل إرسال كود التأكيد، حاول مرة أخرى");
+      throw new Error(t("signup.errSendOtp"));
     }
 
     setGeneratedOtp(otp);
     setOtpExpiresAt(expires);
     setCooldown(60);
-    setInfoMsg(`تم إرسال كود التأكيد إلى ${email.trim()}`);
+    setInfoMsg(t("signup.otpSent", { email: email.trim() }));
   };
 
   const handleStartSignup = async (e: React.FormEvent) => {
@@ -100,15 +102,15 @@ export default function SignupPage() {
 
     const trimmedName = name.trim();
     if (!trimmedName || trimmedName.length > 12) {
-      setErrorMsg("الاسم الكامل مطلوب وبحد أقصى 12 حرفاً");
+      setErrorMsg(t("signup.errName"));
       return;
     }
     if (!email.trim() || password.length < 6) {
-      setErrorMsg("أدخل بريداً صالحاً وكلمة مرور من 6 أحرف على الأقل");
+      setErrorMsg(t("signup.errEmailPass"));
       return;
     }
     if (!acceptTerms) {
-      setErrorMsg("يجب الموافقة على شروط الاستخدام للمتابعة");
+      setErrorMsg(t("signup.errTerms"));
       return;
     }
 
@@ -118,7 +120,7 @@ export default function SignupPage() {
       setStep("otp");
     } catch (err: unknown) {
       setErrorMsg(
-        err instanceof Error ? err.message : "تعذر إرسال كود التأكيد"
+        err instanceof Error ? err.message : t("signup.errSendFailed")
       );
     } finally {
       setLoading(false);
@@ -130,11 +132,11 @@ export default function SignupPage() {
     setErrorMsg(null);
 
     if (!generatedOtp || Date.now() > otpExpiresAt) {
-      setErrorMsg("كود التأكيد منتهي الصلاحية، أعد الإرسال");
+      setErrorMsg(t("signup.otpExpired"));
       return;
     }
     if (enteredOtp.trim() !== generatedOtp) {
-      setErrorMsg("كود التأكيد غير صحيح");
+      setErrorMsg(t("signup.otpWrong"));
       return;
     }
 
@@ -189,14 +191,14 @@ export default function SignupPage() {
         typeof err === "object" && err && "code" in err
           ? String((err as { code: unknown }).code)
           : "";
-      setErrorMsg(getArabicAuthError(code));
+      setErrorMsg(t(getAuthErrorKey(code)));
     } finally {
       setLoading(false);
     }
   };
 
   const inputClass =
-    "w-full bg-ink-800/60 border border-white/[0.08] rounded-xl px-3.5 py-3 text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-brand-500/60 transition-colors";
+    "w-full bg-ink-800/60 border border-edge/[0.08] rounded-xl px-3.5 py-3 text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-brand-500/60 transition-colors";
   const buttonClass =
     "w-full py-3 rounded-xl bg-brand-gradient text-white font-semibold text-sm transition hover:brightness-110 disabled:opacity-60 shadow-glow-brand";
 
@@ -212,12 +214,12 @@ export default function SignupPage() {
 
           <div className="space-y-1.5">
             <h1 className="text-xl font-bold text-stone-50">
-              {step === "form" ? "إنشاء حساب" : "تأكيد البريد"}
+              {step === "form" ? t("signup.titleForm") : t("signup.titleOtp")}
             </h1>
             <p className="text-sm text-stone-500 leading-6">
               {step === "form"
-                ? "حساب واحد للمتجر والتطبيق."
-                : `أدخل الكود المرسل إلى ${email}`}
+                ? t("signup.subForm")
+                : t("signup.subOtp", { email })}
             </p>
           </div>
 
@@ -237,7 +239,7 @@ export default function SignupPage() {
             <form onSubmit={handleStartSignup} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-sm text-stone-400 block">
-                  الاسم الكامل (بحد أقصى 12 حرفاً)
+                  {t("signup.nameLabel")}
                 </label>
                 <input
                   type="text"
@@ -245,14 +247,14 @@ export default function SignupPage() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="أدخل اسمك"
+                  placeholder={t("signup.namePlaceholder")}
                   className={inputClass}
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label className="text-sm text-stone-400 block">
-                  البريد الإلكتروني
+                  {t("signup.email")}
                 </label>
                 <input
                   type="email"
@@ -267,7 +269,7 @@ export default function SignupPage() {
 
               <div className="space-y-1.5">
                 <label className="text-sm text-stone-400 block">
-                  كلمة المرور
+                  {t("signup.password")}
                 </label>
                 <div className="relative">
                   <input
@@ -283,7 +285,7 @@ export default function SignupPage() {
                   <button
                     type="button"
                     onClick={() => setObscure((v) => !v)}
-                    aria-label="إظهار كلمة المرور"
+                    aria-label={t("signup.showPassword")}
                     className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200 transition-colors"
                   >
                     {obscure ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -291,14 +293,14 @@ export default function SignupPage() {
                 </div>
                 {password && (
                   <div className="space-y-1.5 pt-1">
-                    <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-edge/10 rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all ${strength.color}`}
                         style={{ width: `${strength.score}%` }}
                       />
                     </div>
                     <span className="text-xs text-stone-500">
-                      قوة كلمة المرور: {strength.label}
+                      {t("signup.strength", { label: strength.label })}
                     </span>
                   </div>
                 )}
@@ -309,13 +311,13 @@ export default function SignupPage() {
                   type="checkbox"
                   checked={acceptTerms}
                   onChange={(e) => setAcceptTerms(e.target.checked)}
-                  className="rounded border-white/20 bg-white/5 text-brand-500 focus:ring-brand-500"
+                  className="rounded border-edge/20 bg-edge/5 text-brand-500 focus:ring-brand-500"
                 />
-                <span>أوافق على شروط الاستخدام وسياسة الخصوصية</span>
+                <span>{t("signup.terms")}</span>
               </label>
 
               <button type="submit" disabled={loading} className={buttonClass}>
-                {loading ? "جاري إرسال الكود..." : "متابعة"}
+                {loading ? t("signup.sendingCode") : t("signup.continue")}
               </button>
             </form>
           ) : (
@@ -328,12 +330,12 @@ export default function SignupPage() {
                 value={enteredOtp}
                 onChange={(e) => setEnteredOtp(e.target.value.replace(/\D/g, ""))}
                 placeholder="000000"
-                aria-label="كود التأكيد"
-                className="w-full text-center tracking-[0.4em] text-lg bg-ink-800/60 border border-white/[0.08] rounded-xl py-3.5 text-stone-100 focus:outline-none focus:border-brand-500/60 transition-colors"
+                aria-label={t("signup.otpAria")}
+                className="w-full text-center tracking-[0.4em] text-lg bg-ink-800/60 border border-edge/[0.08] rounded-xl py-3.5 text-stone-100 focus:outline-none focus:border-brand-500/60 transition-colors"
               />
 
               <button type="submit" disabled={loading} className={buttonClass}>
-                {loading ? "جاري إنشاء الحساب..." : "تأكيد وإنشاء الحساب"}
+                {loading ? t("signup.creating") : t("signup.verifyCreate")}
               </button>
 
               <div className="flex items-center justify-between text-xs">
@@ -342,7 +344,7 @@ export default function SignupPage() {
                   onClick={() => setStep("form")}
                   className="text-stone-500 hover:text-stone-200 transition-colors"
                 >
-                  تعديل البيانات
+                  {t("signup.editData")}
                 </button>
                 <button
                   type="button"
@@ -350,16 +352,18 @@ export default function SignupPage() {
                   onClick={() => sendOtpEmail().catch(() => {})}
                   className="text-brand-300 hover:text-brand-200 disabled:text-stone-600 transition-colors"
                 >
-                  {cooldown > 0 ? `إعادة الإرسال (${cooldown}ث)` : "إعادة إرسال الكود"}
+                  {cooldown > 0
+                    ? t("signup.resendIn", { n: cooldown })
+                    : t("signup.resend")}
                 </button>
               </div>
             </form>
           )}
 
           <p className="text-sm text-stone-500 text-center">
-            لديك حساب؟{" "}
+            {t("signup.haveAccount")}{" "}
             <Link href="/login" className="text-brand-300 hover:underline">
-              تسجيل الدخول
+              {t("signup.login")}
             </Link>
           </p>
         </div>

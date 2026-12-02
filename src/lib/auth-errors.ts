@@ -1,24 +1,24 @@
-export function getArabicAuthError(code: string): string {
+export function getAuthErrorKey(code: string): string {
   switch (code) {
     case "auth/user-not-found":
     case "auth/invalid-credential":
-      return "البريد الإلكتروني أو كلمة المرور غير صحيحة";
+      return "auth.errInvalidCredential";
     case "auth/wrong-password":
-      return "كلمة المرور غير صحيحة";
+      return "auth.errWrongPassword";
     case "auth/invalid-email":
-      return "صيغة البريد الإلكتروني غير صالحة";
+      return "auth.errInvalidEmail";
     case "auth/user-disabled":
-      return "تم تعطيل هذا الحساب، يرجى التواصل مع الدعم";
+      return "auth.errUserDisabled";
     case "auth/email-already-in-use":
-      return "هذا البريد الإلكتروني مسجل بالفعل";
+      return "auth.errEmailInUse";
     case "auth/weak-password":
-      return "كلمة المرور ضعيفة جداً (يجب أن تكون 6 أحرف على الأقل)";
+      return "auth.errWeakPassword";
     case "auth/too-many-requests":
-      return "تم إجراء محاولات كثيرة، يرجى المحاولة لاحقاً";
+      return "auth.errTooManyRequests";
     case "auth/network-request-failed":
-      return "تحقق من اتصالك بالإنترنت وحاول مرة أخرى";
+      return "auth.errNetwork";
     default:
-      return "حدث خطأ أثناء العملية، حاول مرة أخرى";
+      return "auth.errGeneric";
   }
 }
 

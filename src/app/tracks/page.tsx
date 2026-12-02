@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { getFrameworksServer } from "@/lib/firestore-server";
 import GradientHoverLink from "@/components/GradientHoverLink";
+import { T } from "@/context/LocaleContext";
 
 export const revalidate = 300;
 
@@ -23,17 +24,19 @@ export default async function TracksPage() {
       />
       <div className="relative">
         <p className="text-xs font-semibold text-gradient mb-1.5">
-          تعلّم متسلسل
+          <T k="tracks.kicker" />
         </p>
         <h1 className="text-2xl sm:text-3xl font-bold text-stone-50 tracking-tight">
-          المسارات
+          <T k="tracks.title" />
         </h1>
-        <p className="text-sm text-stone-500 mt-2">{frameworks.length} مسار متاح</p>
+        <p className="text-sm text-stone-500 mt-2">
+          <T k="tracks.count" vars={{ n: frameworks.length }} />
+        </p>
       </div>
 
       {frameworks.length === 0 ? (
-        <p className="rounded-2xl border border-white/[0.07] bg-ink-850/50 p-12 text-center text-sm text-stone-500">
-          لا توجد مسارات متاحة حالياً.
+        <p className="rounded-2xl border border-edge/[0.07] bg-ink-850/50 p-12 text-center text-sm text-stone-500">
+          <T k="tracks.empty" />
         </p>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -48,7 +51,7 @@ export default async function TracksPage() {
               <GradientHoverLink
                 key={track.docId}
                 href={`/courses?q=${encodeURIComponent(track.name)}`}
-                className="rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition-colors"
+                className="rounded-2xl border border-edge/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition-colors"
               >
                 <div className="relative h-40 bg-ink-800 overflow-hidden">
                   {track.image && (
@@ -61,8 +64,12 @@ export default async function TracksPage() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/10 to-transparent" />
-                  <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-brand-gradient text-xs font-semibold text-white ring-1 ring-white/20 shadow-soft">
-                    {isFree ? "مجاني" : `${track.price} ج.م`}
+                  <span className="absolute bottom-3 end-3 px-2.5 py-1 rounded-lg bg-brand-gradient text-xs font-semibold text-white ring-1 ring-white/20 shadow-soft">
+                    {isFree ? (
+                      <T k="common.free" />
+                    ) : (
+                      <T k="common.priceEgp" vars={{ price: track.price }} />
+                    )}
                   </span>
                 </div>
                 <div className="p-4 space-y-1.5">

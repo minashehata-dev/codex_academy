@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import Script from "next/script";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { LocaleProvider } from "@/context/LocaleContext";
+import { CompareProvider } from "@/context/CompareContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
+import CompareBar from "@/components/CompareBar";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import "./globals.css";
@@ -24,8 +28,12 @@ export const metadata: Metadata = {
   description:
     "تصفح جميع الكورسات البرمجية والمسارات التعليمية المعتمدة من منصة Codex Academy. استعرض تفاصيل الدورات، المناهج، الأسعار، وحالة اشتراكك بسهولة.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
   keywords: [
     "Codex Academy",
@@ -61,8 +69,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0d12",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0a0d12" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f6f9" },
+  ],
+  colorScheme: "dark light",
 };
 
 const siteUrl =
@@ -107,6 +118,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="font-cairo antialiased text-stone-100 min-h-screen flex flex-col">
         <script
           type="application/ld+json"
@@ -114,14 +132,21 @@ export default function RootLayout({
             __html: JSON.stringify(organizationLd).replace(/</g, "\\u003c"),
           }}
         />
-        <AuthProvider>
-          <div className="flex flex-col min-h-screen overflow-x-clip">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <BackToTop />
-          </div>
-        </AuthProvider>
+        <ThemeProvider>
+          <LocaleProvider>
+            <AuthProvider>
+              <CompareProvider>
+                <div className="flex flex-col min-h-screen overflow-x-clip">
+                  <Navbar />
+                  <main className="flex-1">{children}</main>
+                  <Footer />
+                  <BackToTop />
+                  <CompareBar />
+                </div>
+              </CompareProvider>
+            </AuthProvider>
+          </LocaleProvider>
+        </ThemeProvider>
         <ServiceWorkerRegister />
         {gaId && (
           <>

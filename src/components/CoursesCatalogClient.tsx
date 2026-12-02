@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { useAuth } from "@/context/AuthContext";
+import { useI18n } from "@/context/LocaleContext";
 import CourseCard from "./CourseCard";
 
 const HISTORY_KEY = "codex_store_search_history";
@@ -20,18 +21,18 @@ const HISTORY_KEY = "codex_store_search_history";
 type PriceFilter = "all" | "free" | "paid";
 type SortKey = "default" | "views" | "price-asc" | "price-desc" | "name";
 
-const PRICE_FILTERS: { key: PriceFilter; label: string }[] = [
-  { key: "all", label: "الكل" },
-  { key: "free", label: "مجاني" },
-  { key: "paid", label: "مدفوع" },
+const PRICE_FILTERS: { key: PriceFilter; labelKey: string }[] = [
+  { key: "all", labelKey: "catalog.filter.all" },
+  { key: "free", labelKey: "catalog.filter.free" },
+  { key: "paid", labelKey: "catalog.filter.paid" },
 ];
 
-const SORT_OPTIONS: { key: SortKey; label: string }[] = [
-  { key: "default", label: "الافتراضي" },
-  { key: "views", label: "الأكثر مشاهدة" },
-  { key: "price-asc", label: "الأقل سعراً" },
-  { key: "price-desc", label: "الأعلى سعراً" },
-  { key: "name", label: "أبجدياً" },
+const SORT_OPTIONS: { key: SortKey; labelKey: string }[] = [
+  { key: "default", labelKey: "catalog.sort.default" },
+  { key: "views", labelKey: "catalog.sort.views" },
+  { key: "price-asc", labelKey: "catalog.sort.priceAsc" },
+  { key: "price-desc", labelKey: "catalog.sort.priceDesc" },
+  { key: "name", labelKey: "catalog.sort.name" },
 ];
 
 function isFreeCourse(course: CourseItem): boolean {
@@ -47,6 +48,7 @@ export default function CoursesCatalogClient({
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user, favoriteIds } = useAuth();
+  const { t } = useI18n();
 
   const initialQ = searchParams.get("q") ?? "";
   const [query, setQuery] = useState(initialQ);
@@ -112,7 +114,7 @@ export default function CoursesCatalogClient({
 
   const handleToggleFavorites = () => {
     if (!user) {
-      notify("الرجاء تسجيل الدخول أولاً لعرض المفضلة");
+      notify(t("catalog.loginToFav"));
       return;
     }
     setShowFavoritesOnly((prev) => !prev);
@@ -184,7 +186,7 @@ export default function CoursesCatalogClient({
         className="pointer-events-none absolute -top-14 left-1/2 -translate-x-1/2 h-56 w-[36rem] max-w-full rounded-full bg-brand-gradient opacity-[0.24] blur-[100px]"
       />
       {toastMsg && (
-        <div className="fixed bottom-5 left-5 z-50 bg-ink-800 border border-white/[0.09] text-stone-100 text-sm px-4 py-3 rounded-xl shadow-soft">
+        <div className="fixed bottom-5 left-5 z-50 bg-ink-800 border border-edge/[0.09] text-stone-100 text-sm px-4 py-3 rounded-xl shadow-soft">
           {toastMsg}
         </div>
       )}
@@ -192,13 +194,13 @@ export default function CoursesCatalogClient({
       <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold text-gradient mb-1.5">
-            المكتبة التعليمية
+            {t("catalog.kicker")}
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold text-stone-50 tracking-tight">
-            {showFavoritesOnly ? "المفضلة" : "الكورسات"}
+            {showFavoritesOnly ? t("catalog.favoritesTitle") : t("catalog.title")}
           </h1>
           <p className="text-sm text-stone-500 mt-2">
-            {filteredCourses.length} كورس متاح
+            {t("catalog.count", { n: filteredCourses.length })}
           </p>
         </div>
 
@@ -207,11 +209,11 @@ export default function CoursesCatalogClient({
           className={`inline-flex items-center gap-2 text-sm self-start sm:self-auto px-3.5 py-2 rounded-xl border transition-colors ${
             showFavoritesOnly
               ? "border-rose-400/40 bg-rose-400/10 text-rose-200"
-              : "border-white/[0.09] bg-white/[0.03] text-stone-300 hover:bg-white/[0.06]"
+              : "border-edge/[0.09] bg-edge/[0.03] text-stone-300 hover:bg-edge/[0.06]"
           }`}
         >
           <Heart className={`w-4 h-4 ${showFavoritesOnly ? "fill-rose-400 text-rose-400" : ""}`} />
-          <span>المفضلة</span>
+          <span>{t("catalog.favorites")}</span>
         </button>
       </div>
 
@@ -225,12 +227,12 @@ export default function CoursesCatalogClient({
               setShowSuggestions(true);
             }}
             onFocus={() => setShowSuggestions(true)}
-            placeholder="ابحث باسم الكورس أو التقنية"
-            aria-label="البحث في الكورسات"
+            placeholder={t("catalog.searchPlaceholder")}
+            aria-label={t("catalog.searchAria")}
             autoComplete="off"
-            className="w-full bg-ink-850/70 border border-white/[0.08] rounded-xl pr-11 pl-11 py-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 transition-colors"
+            className="w-full bg-ink-850/70 border border-edge/[0.08] rounded-xl ps-11 pe-11 py-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 transition-colors"
           />
-          <Search className="w-4 h-4 text-stone-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-stone-500 absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none" />
           {query && (
             <button
               type="button"
@@ -239,8 +241,8 @@ export default function CoursesCatalogClient({
                 setShowSuggestions(false);
                 router.replace("/courses");
               }}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200 transition-colors"
-              aria-label="مسح البحث"
+              className="absolute end-3.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200 transition-colors"
+              aria-label={t("catalog.clearSearch")}
             >
               <X className="w-4 h-4" />
             </button>
@@ -248,7 +250,7 @@ export default function CoursesCatalogClient({
         </form>
 
         {showSuggestions && suggestions.length > 0 && (
-          <ul className="absolute z-30 mt-2 w-full rounded-xl border border-white/[0.09] bg-ink-800/95 backdrop-blur-xl shadow-soft overflow-hidden divide-y divide-white/[0.05]">
+          <ul className="absolute z-30 mt-2 w-full rounded-xl border border-edge/[0.09] bg-ink-800/95 backdrop-blur-xl shadow-soft overflow-hidden divide-y divide-edge/[0.05]">
             {suggestions.map((course) => (
               <li key={course.docId}>
                 <button
@@ -259,14 +261,14 @@ export default function CoursesCatalogClient({
                     saveQueryToHistory(course.name);
                     goToQuery(course.name);
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-right hover:bg-white/[0.05] transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-2.5 text-start hover:bg-edge/[0.05] transition-colors"
                 >
                   <Search className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                  <span className="text-sm text-stone-200 truncate flex-1 text-right">
+                  <span className="text-sm text-stone-200 truncate flex-1 text-start">
                     {course.name}
                   </span>
                   <span className="text-xs text-stone-500 shrink-0">
-                    {isFreeCourse(course) ? "مجاني" : `${course.price} ج.م`}
+                    {isFreeCourse(course) ? t("common.free") : t("common.priceEgp", { price: course.price })}
                   </span>
                 </button>
               </li>
@@ -277,7 +279,7 @@ export default function CoursesCatalogClient({
 
       {/* الفلترة والترتيب */}
       <div className="relative flex flex-wrap items-center gap-2.5">
-        <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.02] p-1">
+        <div className="flex items-center gap-1 rounded-xl border border-edge/[0.08] bg-edge/[0.02] p-1">
           {PRICE_FILTERS.map((f) => (
             <button
               key={f.key}
@@ -288,26 +290,26 @@ export default function CoursesCatalogClient({
                   : "text-stone-400 hover:text-stone-100"
               }`}
             >
-              {f.label}
+              {t(f.labelKey)}
             </button>
           ))}
         </div>
 
         <div className="relative inline-flex items-center">
-          <ArrowUpDown className="w-3.5 h-3.5 text-stone-500 absolute right-3 pointer-events-none" />
+          <ArrowUpDown className="w-3.5 h-3.5 text-stone-500 absolute start-3 pointer-events-none" />
           <select
             value={sortKey}
             onChange={(e) => setSortKey(e.target.value as SortKey)}
-            aria-label="ترتيب الكورسات"
-            className="appearance-none bg-ink-850/70 border border-white/[0.08] rounded-xl pr-9 pl-9 py-2 text-sm text-stone-200 focus:outline-none focus:border-brand-500/60 transition-colors cursor-pointer"
+            aria-label={t("catalog.sortAria")}
+            className="appearance-none bg-ink-850/70 border border-edge/[0.08] rounded-xl ps-9 pe-9 py-2 text-sm text-stone-200 focus:outline-none focus:border-brand-500/60 transition-colors cursor-pointer"
           >
             {SORT_OPTIONS.map((o) => (
               <option key={o.key} value={o.key} className="bg-ink-850">
-                {o.label}
+                {t(o.labelKey)}
               </option>
             ))}
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-stone-500 absolute left-3 pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 text-stone-500 absolute end-3 pointer-events-none" />
         </div>
       </div>
 
@@ -315,13 +317,13 @@ export default function CoursesCatalogClient({
       {searchHistory.length > 0 && (
         <div className="relative space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-stone-500">آخر عمليات البحث</span>
+            <span className="text-xs text-stone-500">{t("catalog.history")}</span>
             <button
               onClick={clearHistory}
               className="inline-flex items-center gap-1 text-xs text-stone-500 hover:text-stone-300 transition-colors"
             >
               <Trash2 className="w-3 h-3" />
-              <span>مسح السجل</span>
+              <span>{t("catalog.clearHistory")}</span>
             </button>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -332,7 +334,7 @@ export default function CoursesCatalogClient({
                   setQuery(item);
                   goToQuery(item);
                 }}
-                className="px-3 py-1.5 rounded-full border border-white/[0.09] bg-white/[0.02] text-xs text-stone-300 hover:border-brand-500/40 hover:text-stone-100 transition-colors"
+                className="px-3 py-1.5 rounded-full border border-edge/[0.09] bg-edge/[0.02] text-xs text-stone-300 hover:border-brand-500/40 hover:text-stone-100 transition-colors"
               >
                 {item}
               </button>
@@ -343,15 +345,15 @@ export default function CoursesCatalogClient({
 
       {/* Results Grid */}
       {filteredCourses.length === 0 ? (
-        <div className="border border-white/[0.07] bg-ink-850/50 rounded-2xl p-12 text-center space-y-2">
+        <div className="border border-edge/[0.07] bg-ink-850/50 rounded-2xl p-12 text-center space-y-2">
           <SearchX className="w-8 h-8 text-stone-600 mx-auto" />
           <p className="text-sm text-stone-200 pt-2">
             {showFavoritesOnly
-              ? "لا توجد كورسات في المفضلة"
-              : "لا توجد نتائج مطابقة"}
+              ? t("catalog.emptyFav")
+              : t("catalog.emptySearch")}
           </p>
           <p className="text-sm text-stone-500">
-            جرّب كلمة أخرى، أو غيّر الفلتر، أو اعرض كل الكورسات.
+            {t("catalog.emptyHint")}
           </p>
         </div>
       ) : (

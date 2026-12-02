@@ -2,8 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== متغيّرات الثيم (الدارك هو الافتراضي) ===== */
 :root {
   color-scheme: dark;
+  /* الأسطح (ink) */
+  --ink-950: 9 12 16;
+  --ink-900: 12 16 20;
+  --ink-850: 17 21 25;
+  --ink-800: 22 27 33;
+  --ink-700: 29 35 42;
+  --ink-600: 40 49 58;
+  --ink-500: 57 67 78;
+  /* النصوص والرمادي (stone) */
+  --stone-50: 250 250 249;
+  --stone-100: 245 245 244;
+  --stone-200: 231 229 228;
+  --stone-300: 214 211 209;
+  --stone-400: 168 162 158;
+  --stone-500: 120 113 108;
+  --stone-600: 87 83 78;
+  --stone-700: 68 64 60;
+  --stone-800: 41 37 36;
+  --stone-900: 28 25 23;
+  /* الحدود/الأسطح الخفيفة + خلفية الصفحة */
+  --edge: 255 255 255;
+  --page-bg: 10 13 18;
+  --page-fg: 231 229 228;
+  /* لون خطوط الشبكة في الخلفية */
+  --grid-line: 255 255 255;
+}
+
+/* ===== الثيم الفاتح ===== */
+html.light {
+  color-scheme: light;
+  --ink-950: 243 246 249;
+  --ink-900: 255 255 255;
+  --ink-850: 255 255 255;
+  --ink-800: 240 244 248;
+  --ink-700: 231 236 242;
+  --ink-600: 220 227 234;
+  --ink-500: 200 209 219;
+  --stone-50: 9 11 15;
+  --stone-100: 17 21 27;
+  --stone-200: 30 36 44;
+  --stone-300: 45 52 62;
+  --stone-400: 75 85 99;
+  --stone-500: 107 114 128;
+  --stone-600: 148 158 170;
+  --stone-700: 190 198 208;
+  --stone-800: 224 229 235;
+  --stone-900: 238 242 246;
+  --edge: 15 23 42;
+  --page-bg: 243 246 249;
+  --page-fg: 17 21 27;
+  /* خطوط الشبكة تبقى داكنة في الوضع الفاتح */
+  --grid-line: 15 23 42;
 }
 
 html {
@@ -14,15 +67,29 @@ html {
 
 body {
   overflow-x: clip;
-  background-color: #0a0d12;
-  color: #e7e5e4;
+  background-color: rgb(var(--page-bg));
+  color: rgb(var(--page-fg));
   background-image:
+    linear-gradient(rgb(var(--grid-line) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-line) / 0.04) 1px, transparent 1px),
     radial-gradient(52rem 40rem at 88% -12%, rgba(34, 199, 155, 0.30), transparent 58%),
     radial-gradient(46rem 38rem at 6% 2%, rgba(15, 158, 134, 0.26), transparent 60%),
     radial-gradient(60rem 46rem at 50% 108%, rgba(99, 231, 183, 0.20), transparent 62%),
     linear-gradient(180deg, #0a0d12 0%, #0b100f 55%, #090c11 100%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto, auto;
   background-attachment: fixed;
   font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* خلفية الثيم الفاتح */
+html.light body {
+  background-image:
+    linear-gradient(rgb(var(--grid-line) / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-line) / 0.04) 1px, transparent 1px),
+    radial-gradient(52rem 40rem at 88% -12%, rgba(34, 199, 155, 0.16), transparent 58%),
+    radial-gradient(46rem 38rem at 6% 2%, rgba(15, 158, 134, 0.14), transparent 60%),
+    radial-gradient(60rem 46rem at 50% 108%, rgba(99, 231, 183, 0.12), transparent 62%),
+    linear-gradient(180deg, #f7f8fa 0%, #f1f5f3 55%, #eef2f7 100%);
 }
 
 /* إبراز واضح للعناصر عند التنقل بالكيبورد */
@@ -42,15 +109,15 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0d12;
+  background: rgb(var(--page-bg));
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a323a;
-  border: 2px solid #0a0d12;
+  background: rgb(var(--ink-600));
+  border: 2px solid rgb(var(--page-bg));
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #39434e;
+  background: rgb(var(--ink-500));
 }
 
 /* تمركز نص الأزرار رأسياً وأفقياً بشكل موحّد في كل التطبيق */
@@ -85,13 +152,27 @@ body {
       linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0) 46%);
   }
 
-  /* شبكة خفيفة للخلفية */
+  /* شبكة خفيفة للخلفية (تتبع لون الثيم عبر --grid-line) */
   .bg-grid {
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      linear-gradient(rgb(var(--grid-line) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid-line) / 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
   }
+}
+
+/* تعديلات الثيم الفاتح على المكوّنات */
+html.light .text-gradient {
+  background-image: linear-gradient(120deg, #0F8A66 0%, #12A87E 50%, #0C6B51 100%);
+}
+html.light .border-gradient {
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, rgba(34, 199, 155, 0.8), rgba(15, 158, 134, 0.55)) border-box;
+}
+html.light .surface {
+  background-image:
+    linear-gradient(160deg, rgba(15, 23, 42, 0.035) 0%, rgba(15, 23, 42, 0) 46%);
 }
 
 /* شريط علوي/سفلي رقيق متدرّج */

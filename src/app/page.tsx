@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Search,
   Download,
   ChevronLeft,
   ChevronDown,
@@ -18,8 +17,12 @@ import {
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import CourseCard from "@/components/CourseCard";
 import GradientHoverLink from "@/components/GradientHoverLink";
+import { T } from "@/context/LocaleContext";
+import HeroSearchForm from "@/components/HeroSearchForm";
 
 export const revalidate = 300;
+
+const faqKeys = ["1", "2", "3", "4", "5"] as const;
 
 const faqs = [
   {
@@ -90,10 +93,10 @@ export default async function HomePage() {
   const totalViews = trending.reduce((s, t) => s + (Number(t.value) || 0), 0);
 
   const stats = [
-    { icon: GraduationCap, value: courses.length, label: "كورس تدريبي" },
-    { icon: Route, value: frameworks.length, label: "مسار تعليمي" },
-    { icon: PlayCircle, value: totalLessons, label: "درس عملي" },
-    { icon: Eye, value: totalViews, label: "مشاهدة" },
+    { icon: GraduationCap, value: courses.length, labelKey: "home.stat.courses" },
+    { icon: Route, value: frameworks.length, labelKey: "home.stat.tracks" },
+    { icon: PlayCircle, value: totalLessons, labelKey: "home.stat.lessons" },
+    { icon: Eye, value: totalViews, labelKey: "home.stat.views" },
   ].filter((s) => s.value > 0);
 
   return (
@@ -129,52 +132,27 @@ export default async function HomePage() {
         <div className="relative max-w-2xl space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-gradient-soft px-3 py-1.5 text-xs text-stone-200 backdrop-blur">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-300 shadow-glow" />
-            منصة تعليمية للبرمجة والتصميم
+            <T k="home.badge" />
           </span>
 
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-stone-50 leading-[1.25] tracking-tight">
-            تعلّم البرمجة بمحتوى
-            <span className="text-gradient">
-              {" "}
-              عربي عملي
-            </span>
+            <T k="home.titleLine1" />
+            <span className="text-gradient"> <T k="home.titleAccent" /></span>
           </h1>
 
           <p className="text-base text-stone-400 leading-7 max-w-md">
-            تصفّح الكورسات والمسارات، واشترك من التطبيق. التفاصيل والأسعار وعدد
-            الدروس هنا، والمشاهدة بنفس حساب تطبيق Codex Academy.
+            <T k="home.subtitle" />
           </p>
 
-          <form
-            action="/courses"
-            method="GET"
-            className="flex items-center gap-2 max-w-md"
-          >
-            <div className="flex items-center gap-2 flex-1 border border-white/[0.09] bg-ink-850/70 rounded-xl px-3.5 focus-within:border-brand-500/60 transition-colors">
-              <Search className="w-4 h-4 text-stone-500 shrink-0" />
-              <input
-                type="text"
-                name="q"
-                aria-label="البحث عن كورس"
-                placeholder="اسم الكورس أو التقنية"
-                className="w-full bg-transparent text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none py-3"
-              />
-            </div>
-            <button
-              type="submit"
-              className="px-5 py-3 rounded-xl bg-brand-gradient text-white text-sm font-semibold hover:brightness-110 transition shrink-0 shadow-glow-brand"
-            >
-              بحث
-            </button>
-          </form>
+          <HeroSearchForm />
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               href="/courses"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-gradient text-sm font-medium text-stone-100 hover:brightness-125 transition shrink-0"
             >
-              تصفّح كل الكورسات
-              <ChevronLeft className="w-4 h-4" />
+              <T k="home.browseAll" />
+              <ChevronLeft className="w-4 h-4 rtl:rotate-0 ltr:rotate-180" />
             </Link>
             <a
               href={PLAY_STORE_URL}
@@ -183,7 +161,7 @@ export default async function HomePage() {
               className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm text-stone-400 hover:text-stone-100 transition-colors"
             >
               <Download className="w-4 h-4" />
-              تحميل المنصة
+              <T k="nav.download" />
             </a>
           </div>
         </div>
@@ -202,16 +180,16 @@ export default async function HomePage() {
           />
           <div className="relative grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4 px-6 py-7">
             {stats.map((s) => (
-              <div key={s.label} className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400/30 to-brand-600/25 ring-1 ring-white/10 flex items-center justify-center shrink-0">
-                  <s.icon className="w-5 h-5 text-brand-200" />
+              <div key={s.labelKey} className="flex items-center gap-3">
+                <span className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400/30 to-brand-600/25 light:from-brand-400/35 light:to-brand-600/30 ring-1 ring-edge/10 flex items-center justify-center shrink-0">
+                  <s.icon className="w-5 h-5 text-brand-200 light:text-brand-600" />
                 </span>
                 <div className="min-w-0">
                   <div className="text-xl sm:text-2xl font-bold text-stone-50 tabular-nums tracking-tight">
                     {s.value.toLocaleString("en-US")}
                   </div>
                   <div className="text-xs sm:text-sm text-stone-400 truncate">
-                    {s.label}
+                    <T k={s.labelKey} />
                   </div>
                 </div>
               </div>
@@ -226,21 +204,21 @@ export default async function HomePage() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-gradient mb-1.5">
-                الأكثر رواجاً
+                <T k="home.trendingKicker" />
               </p>
               <h2 className="text-xl sm:text-2xl font-semibold text-stone-50 tracking-tight">
-                الأكثر مشاهدة
+                <T k="home.trendingTitle" />
               </h2>
             </div>
           </div>
-          <div className="rounded-2xl border border-white/[0.07] bg-ink-850/50 overflow-hidden divide-y divide-white/[0.05]">
+          <div className="rounded-2xl border border-edge/[0.07] bg-ink-850/50 overflow-hidden divide-y divide-edge/[0.05]">
             {trending.slice(0, 6).map((item, idx) => (
               <Link
                 key={item.docId}
                 href={`/courses?q=${encodeURIComponent(item.name)}`}
-                className="group flex items-center gap-4 px-5 py-3.5 hover:bg-white/[0.03] transition-colors"
+                className="group flex items-center gap-4 px-5 py-3.5 hover:bg-edge/[0.03] transition-colors"
               >
-                <span className="w-7 h-7 rounded-lg bg-white/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0 group-hover:text-brand-300 transition-colors">
+                <span className="w-7 h-7 rounded-lg bg-edge/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0 group-hover:text-brand-300 transition-colors">
                   {idx + 1}
                 </span>
                 <span className="flex-1 text-sm text-stone-200 truncate">
@@ -260,23 +238,23 @@ export default async function HomePage() {
       <section className="mt-16 space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-gradient mb-1.5">استكشف</p>
+            <p className="text-xs font-semibold text-gradient mb-1.5"><T k="home.exploreKicker" /></p>
             <h2 className="text-xl sm:text-2xl font-semibold text-stone-50 tracking-tight">
-              الكورسات
+              <T k="home.coursesTitle" />
             </h2>
           </div>
           <Link
             href="/courses"
             className="inline-flex items-center justify-center gap-1 text-sm text-stone-400 hover:text-stone-100 transition-colors"
           >
-            عرض الكل
-            <ChevronLeft className="w-4 h-4" />
+            <T k="home.viewAll" />
+            <ChevronLeft className="w-4 h-4 ltr:rotate-180" />
           </Link>
         </div>
 
         {courses.length === 0 ? (
-          <p className="text-sm text-stone-500 border border-white/[0.07] rounded-2xl p-10 text-center">
-            لا توجد كورسات متاحة حالياً.
+          <p className="text-sm text-stone-500 border border-edge/[0.07] rounded-2xl p-10 text-center">
+            <T k="home.noCourses" />
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -293,18 +271,18 @@ export default async function HomePage() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold text-gradient mb-1.5">
-                تعلّم متسلسل
+                <T k="home.tracksKicker" />
               </p>
               <h2 className="text-xl sm:text-2xl font-semibold text-stone-50 tracking-tight">
-                المسارات
+                <T k="home.tracksTitle" />
               </h2>
             </div>
             <Link
               href="/tracks"
               className="inline-flex items-center justify-center gap-1 text-sm text-stone-400 hover:text-stone-100 transition-colors"
             >
-              كل المسارات
-              <ChevronLeft className="w-4 h-4" />
+              <T k="home.allTracks" />
+              <ChevronLeft className="w-4 h-4 ltr:rotate-180" />
             </Link>
           </div>
 
@@ -319,7 +297,7 @@ export default async function HomePage() {
                 <GradientHoverLink
                   key={track.docId}
                   href={`/courses?q=${encodeURIComponent(track.name)}`}
-                  className="rounded-2xl border border-white/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 transition-colors"
+                  className="rounded-2xl border border-edge/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 transition-colors"
                 >
                   <div className="h-36 bg-ink-800 overflow-hidden">
                     {track.image && (
@@ -337,7 +315,11 @@ export default async function HomePage() {
                         {track.name}
                       </h3>
                       <span className="text-sm text-brand-300 font-medium shrink-0">
-                        {isFree ? "مجاني" : `${track.price} ج.م`}
+                        {isFree ? (
+                          <T k="common.free" />
+                        ) : (
+                          <T k="common.priceEgp" vars={{ price: track.price }} />
+                        )}
                       </span>
                     </div>
                     <p className="text-sm text-stone-500 line-clamp-2 leading-6">
@@ -355,21 +337,21 @@ export default async function HomePage() {
       <section id="faq" className="mt-16 mb-6 space-y-5 scroll-mt-24">
         <div>
           <p className="text-xs font-semibold text-gradient mb-1.5">
-            أسئلة متكرّرة
+            <T k="home.faqKicker" />
           </p>
           <h2 className="text-xl sm:text-2xl font-semibold text-stone-50 tracking-tight">
-            الأسئلة الشائعة
+            <T k="home.faqTitle" />
           </h2>
         </div>
-        <div className="rounded-2xl border border-white/[0.07] bg-ink-850/50 divide-y divide-white/[0.05] overflow-hidden">
-          {faqs.map((f) => (
-            <details key={f.q}>
-              <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-medium text-stone-100 hover:bg-white/[0.03] transition-colors">
-                {f.q}
+        <div className="rounded-2xl border border-edge/[0.07] bg-ink-850/50 divide-y divide-edge/[0.05] overflow-hidden">
+          {faqKeys.map((n) => (
+            <details key={n}>
+              <summary className="flex items-center justify-between gap-4 px-5 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm font-medium text-stone-100 hover:bg-edge/[0.03] transition-colors">
+                <T k={`faq.q${n}`} />
                 <ChevronDown className="w-4 h-4 text-stone-500 shrink-0 transition-transform [details[open]_&]:rotate-180" />
               </summary>
               <p className="px-5 pb-4 text-sm text-stone-400 leading-7">
-                {f.a}
+                <T k={`faq.a${n}`} />
               </p>
             </details>
           ))}

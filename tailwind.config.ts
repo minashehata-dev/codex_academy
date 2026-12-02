@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 const config: Config = {
   content: [
@@ -9,16 +10,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        /* خلفيات وأسطح متدرجة (جرافيت أنيق) */
+        /* خلفيات وأسطح (تتبدّل تلقائياً بين الدارك واللايت عبر متغيّرات CSS) */
         ink: {
-          950: "#090C10",
-          900: "#0C1014",
-          850: "#111519",
-          800: "#161B21",
-          700: "#1D232A",
-          600: "#28313A",
-          500: "#39434E",
+          950: "rgb(var(--ink-950) / <alpha-value>)",
+          900: "rgb(var(--ink-900) / <alpha-value>)",
+          850: "rgb(var(--ink-850) / <alpha-value>)",
+          800: "rgb(var(--ink-800) / <alpha-value>)",
+          700: "rgb(var(--ink-700) / <alpha-value>)",
+          600: "rgb(var(--ink-600) / <alpha-value>)",
+          500: "rgb(var(--ink-500) / <alpha-value>)",
         },
+        /* النصوص والرمادي (متغيّرات ليتبدّل مع الثيم) */
+        stone: {
+          50: "rgb(var(--stone-50) / <alpha-value>)",
+          100: "rgb(var(--stone-100) / <alpha-value>)",
+          200: "rgb(var(--stone-200) / <alpha-value>)",
+          300: "rgb(var(--stone-300) / <alpha-value>)",
+          400: "rgb(var(--stone-400) / <alpha-value>)",
+          500: "rgb(var(--stone-500) / <alpha-value>)",
+          600: "rgb(var(--stone-600) / <alpha-value>)",
+          700: "rgb(var(--stone-700) / <alpha-value>)",
+          800: "rgb(var(--stone-800) / <alpha-value>)",
+          900: "rgb(var(--stone-900) / <alpha-value>)",
+        },
+        /* لون الحدود/الأسطح الخفيفة (أبيض في الدارك، داكن في اللايت) */
+        edge: "rgb(var(--edge) / <alpha-value>)",
         /* اللون الأساسي للهوية (mint) */
         brand: {
           50: "#E6FBF3",
@@ -65,7 +81,12 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    /* يفعّل كلاسات مثل light:text-brand-700 عند وجود html.light */
+    plugin(({ addVariant }) => {
+      addVariant("light", "html.light &");
+    }),
+  ],
 };
 
 export default config;

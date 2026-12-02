@@ -9,10 +9,12 @@ import {
 } from "firebase/auth";
 import { Eye, EyeOff, X } from "lucide-react";
 import { auth } from "@/lib/firebase";
-import { getArabicAuthError } from "@/lib/auth-errors";
+import { getAuthErrorKey } from "@/lib/auth-errors";
+import { useI18n } from "@/context/LocaleContext";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [obscure, setObscure] = useState(true);
@@ -30,7 +32,7 @@ export default function LoginPage() {
     setInfoMsg(null);
 
     if (!email.trim() || !password) {
-      setErrorMsg("الرجاء إدخال البريد الإلكتروني وكلمة المرور");
+      setErrorMsg(t("login.needEmail"));
       return;
     }
 
@@ -43,7 +45,7 @@ export default function LoginPage() {
         typeof err === "object" && err && "code" in err
           ? String((err as { code: unknown }).code)
           : "";
-      setErrorMsg(getArabicAuthError(code));
+      setErrorMsg(t(getAuthErrorKey(code)));
     } finally {
       setLoading(false);
     }
@@ -59,20 +61,20 @@ export default function LoginPage() {
     try {
       await sendPasswordResetEmail(auth, resetEmail.trim());
       setResetOpen(false);
-      setInfoMsg("تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني بنجاح");
+      setInfoMsg(t("login.resetSent"));
     } catch (err: unknown) {
       const code =
         typeof err === "object" && err && "code" in err
           ? String((err as { code: unknown }).code)
           : "";
-      setErrorMsg(getArabicAuthError(code));
+      setErrorMsg(t(getAuthErrorKey(code)));
     } finally {
       setResetLoading(false);
     }
   };
 
   const inputClass =
-    "w-full bg-ink-800/60 border border-white/[0.08] rounded-xl px-3.5 py-3 text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-brand-500/60 transition-colors";
+    "w-full bg-ink-800/60 border border-edge/[0.08] rounded-xl px-3.5 py-3 text-sm text-stone-100 placeholder:text-stone-600 focus:outline-none focus:border-brand-500/60 transition-colors";
 
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-5 py-14">
@@ -85,9 +87,9 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="text-xl font-bold text-stone-50">تسجيل الدخول</h1>
+            <h1 className="text-xl font-bold text-stone-50">{t("login.title")}</h1>
             <p className="text-sm text-stone-500 leading-6">
-              نفس حساب تطبيق Codex Academy.
+              {t("login.sub")}
             </p>
           </div>
 
@@ -106,7 +108,7 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-sm text-stone-400 block">
-                البريد الإلكتروني
+                {t("login.email")}
               </label>
               <input
                 type="email"
@@ -121,7 +123,7 @@ export default function LoginPage() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-sm text-stone-400">كلمة المرور</label>
+                <label className="text-sm text-stone-400">{t("login.password")}</label>
                 <button
                   type="button"
                   onClick={() => {
@@ -130,7 +132,7 @@ export default function LoginPage() {
                   }}
                   className="text-xs text-stone-500 hover:text-stone-300 transition-colors"
                 >
-                  نسيت كلمة المرور؟
+                  {t("login.forgot")}
                 </button>
               </div>
               <div className="relative">
@@ -146,7 +148,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setObscure((v) => !v)}
-                  aria-label="إظهار كلمة المرور"
+                  aria-label={t("login.showPassword")}
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-200 transition-colors"
                 >
                   {obscure ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -159,14 +161,14 @@ export default function LoginPage() {
               disabled={loading}
               className="w-full py-3 rounded-xl bg-brand-gradient text-white font-semibold text-sm transition hover:brightness-110 disabled:opacity-60 shadow-glow-brand"
             >
-              {loading ? "جاري تسجيل الدخول..." : "دخول"}
+              {loading ? t("login.loading") : t("login.submit")}
             </button>
           </form>
 
           <p className="text-sm text-stone-500 text-center">
-            ليس لديك حساب؟{" "}
+            {t("login.noAccount")}{" "}
             <Link href="/signup" className="text-brand-300 hover:underline">
-              إنشاء حساب
+              {t("login.createAccount")}
             </Link>
           </p>
         </div>
@@ -175,22 +177,22 @@ export default function LoginPage() {
       {/* Reset Password Modal */}
       {resetOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-ink-850 border border-white/[0.09] rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-card">
+          <div className="bg-ink-850 border border-edge/[0.09] rounded-2xl p-6 w-full max-w-sm space-y-4 shadow-card">
             <div className="flex items-start justify-between gap-4">
               <h2 className="text-stone-50 font-semibold">
-                إعادة تعيين كلمة المرور
+                {t("login.resetTitle")}
               </h2>
               <button
                 type="button"
                 onClick={() => setResetOpen(false)}
-                aria-label="إغلاق"
+                aria-label={t("login.close")}
                 className="text-stone-500 hover:text-stone-200 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <p className="text-sm text-stone-500 leading-6">
-              أدخل بريدك وسنرسل رابط إعادة التعيين.
+              {t("login.resetDesc")}
             </p>
             <form onSubmit={handleResetPassword} className="space-y-3">
               <input
@@ -208,14 +210,14 @@ export default function LoginPage() {
                   onClick={() => setResetOpen(false)}
                   className="px-3.5 py-2.5 text-sm text-stone-400 hover:text-stone-100 transition-colors"
                 >
-                  إلغاء
+                  {t("login.cancel")}
                 </button>
                 <button
                   type="submit"
                   disabled={resetLoading}
                   className="px-4 py-2.5 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 disabled:opacity-60 transition"
                 >
-                  {resetLoading ? "جاري الإرسال..." : "إرسال"}
+                  {resetLoading ? t("login.sending") : t("login.send")}
                 </button>
               </div>
             </form>

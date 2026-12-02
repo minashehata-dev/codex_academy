@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { useAuth } from "@/context/AuthContext";
+import { useI18n } from "@/context/LocaleContext";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import CourseCard from "./CourseCard";
 
@@ -14,6 +15,7 @@ export default function MyCoursesClient({
   allCourses: CourseItem[];
 }) {
   const { user, profile, subscribedIds, favoriteIds, loading } = useAuth();
+  const { t } = useI18n();
 
   const subscribedCourses = useMemo(
     () =>
@@ -34,7 +36,7 @@ export default function MyCoursesClient({
   if (loading) {
     return (
       <div className="max-w-6xl mx-auto px-5 py-20 text-center text-sm text-stone-500">
-        جاري تحميل الحساب...
+        {t("my.loading")}
       </div>
     );
   }
@@ -43,20 +45,20 @@ export default function MyCoursesClient({
     return (
       <div className="max-w-sm mx-auto px-5 py-20 space-y-5 text-center">
         <h1 className="text-xl font-bold text-stone-50">
-          سجّل الدخول لعرض اشتراكاتك
+          {t("my.signInTitle")}
         </h1>
         <p className="text-sm text-stone-500 leading-6">
-          نفس حساب التطبيق. من هنا تشوف الكورسات المشترك بها والرصيد والنقاط.
+          {t("my.signInDesc")}
         </p>
         <div className="flex items-center justify-center gap-3 pt-1">
           <Link
             href="/login"
             className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 transition shadow-glow-brand"
           >
-            تسجيل الدخول
+            {t("my.login")}
           </Link>
           <Link href="/signup" className="text-sm text-stone-400 hover:text-stone-100 transition-colors">
-            إنشاء حساب
+            {t("my.createAccount")}
           </Link>
         </div>
       </div>
@@ -94,19 +96,19 @@ export default function MyCoursesClient({
 
         <dl className="relative grid grid-cols-3 gap-4 sm:gap-8 text-sm">
           <div className="sm:text-center">
-            <dt className="text-stone-500">مشترك بها</dt>
+            <dt className="text-stone-500">{t("my.subscribed")}</dt>
             <dd className="text-stone-50 font-bold text-lg mt-0.5 tabular-nums">
               {subscribedCourses.length}
             </dd>
           </div>
           <div className="sm:text-center">
-            <dt className="text-stone-500">المحفظة</dt>
+            <dt className="text-stone-500">{t("my.wallet")}</dt>
             <dd className="text-stone-50 font-bold text-lg mt-0.5 tabular-nums">
-              {profile?.price ?? 0}
+              {t("common.priceEgp", { price: profile?.price ?? 0 })}
             </dd>
           </div>
           <div className="sm:text-center">
-            <dt className="text-stone-500">النقاط</dt>
+            <dt className="text-stone-500">{t("my.points")}</dt>
             <dd className="text-stone-50 font-bold text-lg mt-0.5 tabular-nums">
               {profile?.points ?? 0}
             </dd>
@@ -117,9 +119,9 @@ export default function MyCoursesClient({
       <section className="space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-gradient mb-1.5">حسابي</p>
+            <p className="text-xs font-semibold text-gradient mb-1.5">{t("my.kicker")}</p>
             <h2 className="text-xl font-semibold text-stone-50 tracking-tight">
-              الاشتراكات
+              {t("my.subscriptions")}
             </h2>
           </div>
           <a
@@ -128,21 +130,21 @@ export default function MyCoursesClient({
             rel="noopener noreferrer"
             className="text-sm text-stone-400 hover:text-stone-100 transition-colors"
           >
-            المشاهدة في التطبيق
+            {t("my.watchInApp")}
           </a>
         </div>
 
         {subscribedCourses.length === 0 ? (
-          <div className="rounded-2xl border border-white/[0.07] bg-ink-850/50 p-10 text-center space-y-3">
-            <p className="text-sm text-stone-200">لسه مشتركتش في كورس.</p>
+          <div className="rounded-2xl border border-edge/[0.07] bg-ink-850/50 p-10 text-center space-y-3">
+            <p className="text-sm text-stone-200">{t("my.emptyTitle")}</p>
             <p className="text-sm text-stone-500">
-              تصفّح الكورسات هنا، والاشتراك من التطبيق.
+              {t("my.emptyDesc")}
             </p>
             <Link
               href="/courses"
               className="inline-block text-sm text-brand-300 hover:text-brand-200 transition-colors"
             >
-              تصفّح الكورسات
+              {t("my.browse")}
             </Link>
           </div>
         ) : (
@@ -158,7 +160,7 @@ export default function MyCoursesClient({
         <section className="space-y-5">
           <h2 className="text-xl font-semibold text-stone-50 flex items-center gap-2 tracking-tight">
             <Heart className="w-4 h-4 text-rose-400" />
-            المفضلة
+            {t("my.favorites")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {favoriteCourses.map((course) => (

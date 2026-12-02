@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { RotateCcw, Home, TriangleAlert } from "lucide-react";
+import { useI18n } from "@/context/LocaleContext";
 
 export default function GlobalError({
   error,
@@ -10,6 +11,8 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useI18n();
+
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -26,10 +29,9 @@ export default function GlobalError({
       </span>
 
       <div className="relative space-y-2.5">
-        <h1 className="text-xl font-bold text-stone-50">حصلت مشكلة غير متوقعة</h1>
+        <h1 className="text-xl font-bold text-stone-50">{t("error.title")}</h1>
         <p className="text-sm text-stone-500 leading-7 max-w-sm mx-auto">
-          جرّب تحديث الصفحة تاني. لو المشكلة لسه موجودة، ارجع للرئيسية وكمل من
-          هناك.
+          {t("error.desc")}
         </p>
       </div>
 
@@ -39,14 +41,14 @@ export default function GlobalError({
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 transition shadow-glow-brand"
         >
           <RotateCcw className="w-4 h-4" />
-          إعادة المحاولة
+          {t("error.retry")}
         </button>
         <a
           href="/"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-gradient text-sm font-medium text-stone-100 hover:brightness-125 transition"
         >
           <Home className="w-4 h-4" />
-          الرئيسية
+          {t("error.home")}
         </a>
       </div>
     </div>

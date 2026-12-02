@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
+import { T } from "@/context/LocaleContext";
 
 export default function Footer() {
   return (
@@ -19,50 +20,57 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-stone-500 leading-7">
-              استعراض الكورسات والمسارات التعليمية. الاشتراك ومشاهدة الدروس
-              متاحان من خلال تطبيق Codex Academy بنفس الحساب.
+              <T k="footer.about" />
             </p>
           </div>
 
           <div className="flex flex-col gap-3 text-sm">
-            <span className="text-stone-200 font-medium mb-1">تنقّل</span>
+            <span className="text-stone-200 font-medium mb-1">
+              <T k="footer.nav" />
+            </span>
             <Link href="/" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
-              الرئيسية
+              <T k="footer.home" />
             </Link>
             <Link href="/courses" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
-              الكورسات
+              <T k="footer.courses" />
             </Link>
             <Link href="/tracks" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
-              المسارات
+              <T k="footer.tracks" />
             </Link>
             <Link href="/my-courses" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
-              كورساتي
+              <T k="footer.myCourses" />
             </Link>
             <Link href="/contact" className="text-stone-400 hover:text-stone-100 transition-colors w-fit">
-              تواصل معنا
+              <T k="footer.contact" />
             </Link>
           </div>
 
           <div className="text-sm">
-            <span className="text-stone-200 font-medium block mb-3">التطبيق</span>
+            <span className="text-stone-200 font-medium block mb-3">
+              <T k="footer.app" />
+            </span>
             <p className="text-stone-500 leading-7 mb-4">
-              حمّل التطبيق للاشتراك ومشاهدة الدروس في أي وقت.
+              <T k="footer.appDesc" />
             </p>
             <a
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-100 hover:bg-white/[0.06] transition-colors w-fit"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-edge/[0.09] bg-edge/[0.03] text-stone-100 hover:bg-edge/[0.06] transition-colors w-fit"
             >
               <Download className="w-4 h-4" />
-              تحميل المنصة
+              <T k="footer.download" />
             </a>
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-          <span>© {new Date().getFullYear()} Codex Academy — جميع الحقوق محفوظة.</span>
-          <span>صُنع بعناية لمتعلّمي البرمجة العرب.</span>
+        <div className="mt-12 pt-6 border-t border-edge/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+          <span>
+            <T k="footer.rights" vars={{ year: new Date().getFullYear() }} />
+          </span>
+          <span>
+            <T k="footer.made" />
+          </span>
         </div>
       </div>
     </footer>

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Home, Compass, SearchX } from "lucide-react";
+import { T } from "@/context/LocaleContext";
 
 export default function NotFound() {
   return (
@@ -16,10 +17,9 @@ export default function NotFound() {
 
       <div className="relative space-y-2.5">
         <p className="text-5xl font-bold text-gradient tracking-tight">404</p>
-        <h1 className="text-xl font-bold text-stone-50">الصفحة غير موجودة</h1>
+        <h1 className="text-xl font-bold text-stone-50"><T k="nf.title" /></h1>
         <p className="text-sm text-stone-500 leading-7 max-w-sm mx-auto">
-          الرابط اللي فتحته مش متاح أو اتغيّر. ترجع للرئيسية أو تتصفّح الكورسات
-          والمسارات.
+          <T k="nf.desc" />
         </p>
       </div>
 
@@ -29,14 +29,14 @@ export default function NotFound() {
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 transition shadow-glow-brand"
         >
           <Home className="w-4 h-4" />
-          الرئيسية
+          <T k="nf.home" />
         </Link>
         <Link
           href="/courses"
           className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border-gradient text-sm font-medium text-stone-100 hover:brightness-125 transition"
         >
           <Compass className="w-4 h-4" />
-          تصفّح الكورسات
+          <T k="nf.browse" />
         </Link>
       </div>
     </div>

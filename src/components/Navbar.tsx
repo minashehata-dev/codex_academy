@@ -5,12 +5,16 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, User, LogOut, Menu, X, Download } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { useI18n } from "@/context/LocaleContext";
+import ThemeToggle from "@/components/ThemeToggle";
+import LocaleToggle from "@/components/LocaleToggle";
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, profile, subscribedIds, signOut } = useAuth();
+  const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -26,10 +30,12 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { href: "/", label: "الرئيسية" },
-    { href: "/courses", label: "الكورسات" },
-    { href: "/tracks", label: "المسارات" },
-    ...(user ? [{ href: "/my-courses", label: `كورساتي (${subscribedIds.size})` }] : []),
+    { href: "/", label: t("nav.home") },
+    { href: "/courses", label: t("nav.courses") },
+    { href: "/tracks", label: t("nav.tracks") },
+    ...(user
+      ? [{ href: "/my-courses", label: t("nav.myCourses", { n: subscribedIds.size }) }]
+      : []),
   ];
 
   return (
@@ -45,7 +51,7 @@ export default function Navbar() {
               <span className="font-bold text-gradient text-[15px] tracking-tight">
                 Codex Academy
               </span>
-              <span className="text-[10px] text-stone-500 mt-0.5">متجر الكورسات</span>
+              <span className="text-[10px] text-stone-500 mt-0.5">{t("brand.sub")}</span>
             </span>
           </Link>
 
@@ -62,7 +68,7 @@ export default function Navbar() {
                   className={`inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm transition-colors ${
                     isActive
                       ? "text-stone-50 bg-brand-gradient-soft ring-1 ring-brand-400/25"
-                      : "text-stone-400 hover:text-stone-100 hover:bg-white/[0.04]"
+                      : "text-stone-400 hover:text-stone-100 hover:bg-edge/[0.04]"
                   }`}
                 >
                   {link.label}
@@ -75,30 +81,32 @@ export default function Navbar() {
             onSubmit={handleSearchSubmit}
             className="hidden lg:flex items-center flex-1 max-w-xs relative"
           >
-            <Search className="w-4 h-4 text-stone-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-stone-500 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحث عن كورس أو تقنية"
-              aria-label="البحث في الكورسات"
-              className="w-full h-10 bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 focus:bg-ink-800 transition-colors"
+              placeholder={t("nav.searchPlaceholder")}
+              aria-label={t("nav.searchAria")}
+              className="w-full h-10 bg-ink-800/60 border border-edge/[0.07] rounded-lg ps-9 pe-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 focus:bg-ink-800 transition-colors"
             />
           </form>
 
           <div className="hidden md:flex items-center gap-3 shrink-0">
+            <LocaleToggle />
+            <ThemeToggle />
             <a
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center h-10 min-w-[10.5rem] rounded-lg bg-brand-gradient px-4 text-sm font-semibold text-white shadow-glow-brand transition-all hover:brightness-110"
             >
-              <span className="leading-none">تحميل المنصة</span>
-              <Download className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white transition-transform group-hover:scale-110" />
+              <span className="leading-none">{t("nav.download")}</span>
+              <Download className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white transition-transform group-hover:scale-110" />
             </a>
 
             {user ? (
-              <div className="flex items-center gap-2 pr-3 border-r border-white/[0.08]">
+              <div className="flex items-center gap-2 pe-3 border-e border-edge/[0.08]">
                 <Link
                   href="/my-courses"
                   className="flex items-center gap-2 text-sm text-stone-200 hover:text-white transition-colors"
@@ -107,7 +115,7 @@ export default function Navbar() {
                     <img
                       src={profile.photoURL}
                       alt={profile.displayName}
-                      className="w-7 h-7 rounded-full object-cover ring-1 ring-white/10"
+                      className="w-7 h-7 rounded-full object-cover ring-1 ring-edge/10"
                     />
                   ) : (
                     <span className="w-7 h-7 rounded-full bg-ink-700 flex items-center justify-center">
@@ -115,14 +123,14 @@ export default function Navbar() {
                     </span>
                   )}
                   <span className="max-w-[120px] truncate">
-                    {profile?.displayName || "حسابي"}
+                    {profile?.displayName || t("nav.account")}
                   </span>
                 </Link>
                 <button
                   onClick={() => signOut()}
-                  className="p-2 rounded-lg text-stone-500 hover:text-stone-100 hover:bg-white/[0.05] transition-colors"
-                  title="تسجيل الخروج"
-                  aria-label="تسجيل الخروج"
+                  className="p-2 rounded-lg text-stone-500 hover:text-stone-100 hover:bg-edge/[0.05] transition-colors"
+                  title={t("nav.signOut")}
+                  aria-label={t("nav.signOut")}
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -131,42 +139,45 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-edge/[0.05] transition-colors"
                 >
-                  دخول
+                  {t("nav.login")}
                 </Link>
                 <Link
                   href="/signup"
                   className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm font-semibold bg-brand-gradient text-white hover:brightness-110 transition shadow-glow-brand"
                 >
-                  حساب جديد
+                  {t("nav.signup")}
                 </Link>
               </div>
             )}
           </div>
 
-          <button
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            className="md:hidden p-2 rounded-lg text-stone-200 hover:bg-white/[0.06] transition-colors"
-            aria-label="القائمة"
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <div className="flex md:hidden items-center gap-1">
+            <ThemeToggle />
+            <button
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="p-2 rounded-lg text-stone-200 hover:bg-edge/[0.06] transition-colors"
+              aria-label={t("nav.menu")}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/[0.06] bg-ink-900/95 backdrop-blur-xl px-5 py-4 space-y-4">
+        <div className="md:hidden border-t border-edge/[0.06] bg-ink-900/95 backdrop-blur-xl px-5 py-4 space-y-4">
           <form onSubmit={handleSearchSubmit} className="relative">
-            <Search className="w-4 h-4 text-stone-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-stone-500 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ابحث عن كورس أو تقنية"
-              aria-label="البحث في الكورسات"
-              className="w-full h-10 bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60"
+              placeholder={t("nav.searchPlaceholder")}
+              aria-label={t("nav.searchAria")}
+              className="w-full h-10 bg-ink-800/60 border border-edge/[0.07] rounded-lg ps-9 pe-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60"
             />
           </form>
 
@@ -184,7 +195,7 @@ export default function Navbar() {
                   className={`inline-flex items-center justify-center h-11 px-3.5 rounded-lg text-sm transition-colors ${
                     isActive
                       ? "text-stone-50 bg-brand-gradient-soft ring-1 ring-brand-400/25"
-                      : "text-stone-300 hover:bg-white/[0.04]"
+                      : "text-stone-300 hover:bg-edge/[0.04]"
                   }`}
                 >
                   {link.label}
@@ -193,25 +204,25 @@ export default function Navbar() {
             })}
           </div>
 
-          <div className="pt-3 border-t border-white/[0.06] flex items-center gap-2">
+          <div className="pt-3 border-t border-edge/[0.06] flex flex-wrap items-center gap-2">
             {user ? (
               <>
                 <Link
                   href="/my-courses"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm text-stone-200 hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm text-stone-200 hover:bg-edge/[0.05] transition-colors"
                 >
-                  {profile?.displayName || "حسابي"}
+                  {profile?.displayName || t("nav.account")}
                 </Link>
                 <button
                   onClick={() => {
                     signOut();
                     setMobileMenuOpen(false);
                   }}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm text-stone-400 hover:text-stone-100 hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm text-stone-400 hover:text-stone-100 hover:bg-edge/[0.05] transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
-                  خروج
+                  {t("nav.signOut")}
                 </button>
               </>
             ) : (
@@ -219,19 +230,23 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm text-stone-300 hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm text-stone-300 hover:bg-edge/[0.05] transition-colors"
                 >
-                  تسجيل الدخول
+                  {t("nav.login")}
                 </Link>
                 <Link
                   href="/signup"
                   onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-brand-gradient text-white font-semibold text-sm"
                 >
-                  إنشاء حساب
+                  {t("nav.signup")}
                 </Link>
               </>
             )}
+
+            <div className="flex items-center gap-2 ms-auto">
+              <LocaleToggle />
+            </div>
           </div>
         </div>
       )}

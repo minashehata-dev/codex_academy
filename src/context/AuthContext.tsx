@@ -22,7 +22,7 @@ interface AuthContextValue {
   subscribedIds: Set<string>;
   favoriteIds: Set<string>;
   loading: boolean;
-  toggleFavorite: (courseId: string) => Promise<{ ok: boolean; message: string }>;
+  toggleFavorite: (courseId: string) => Promise<{ ok: boolean; key: string }>;
   signOut: () => Promise<void>;
 }
 
@@ -32,7 +32,7 @@ const AuthContext = createContext<AuthContextValue>({
   subscribedIds: new Set(),
   favoriteIds: new Set(),
   loading: true,
-  toggleFavorite: async () => ({ ok: false, message: "" }),
+  toggleFavorite: async () => ({ ok: false, key: "" }),
   signOut: async () => {},
 });
 
@@ -152,25 +152,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleFavorite = useCallback(
-    async (courseId: string): Promise<{ ok: boolean; message: string }> => {
+    async (courseId: string): Promise<{ ok: boolean; key: string }> => {
       if (!user) {
-        return { ok: false, message: "الرجاء تسجيل الدخول أولاً لإضافة الكورس للمفضلة" };
+        return { ok: false, key: "fav.loginRequired" };
       }
       const ref = doc(db, "favorites", `${user.uid}_${courseId}`);
       try {
         const existing = await getDoc(ref);
         if (existing.exists()) {
           await deleteDoc(ref);
-          return { ok: true, message: "تمت إزالة الكورس من المفضلة" };
+          return { ok: true, key: "fav.removed" };
         }
         await setDoc(ref, {
           uid: user.uid,
           courseId,
           createdAt: serverTimestamp(),
         });
-        return { ok: true, message: "تمت إضافة الكورس إلى المفضلة" };
+        return { ok: true, key: "fav.added" };
       } catch {
-        return { ok: false, message: "حدث خطأ أثناء تحديث المفضلة" };
+        return { ok: false, key: "fav.error" };
       }
     },
     [user]

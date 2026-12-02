@@ -2,12 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Heart, Lock, ChevronLeft, ChevronDown, Clock, PlayCircle, Eye, Share2 } from "lucide-react";
+import { Heart, Lock, ChevronLeft, ChevronDown, Clock, PlayCircle, Eye, Share2, GitCompare } from "lucide-react";
 import { CourseItem } from "@/lib/types";
 import { useAuth } from "@/context/AuthContext";
+import { useI18n } from "@/context/LocaleContext";
+import { useCompare } from "@/context/CompareContext";
 
 export default function CourseDetailClient({ course }: { course: CourseItem }) {
   const { subscribedIds, favoriteIds, toggleFavorite } = useAuth();
+  const { t } = useI18n();
+  const { has: inCompareList, toggle: toggleCompare } = useCompare();
+  const inCompare = inCompareList(course.id);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [expandedDesc, setExpandedDesc] = useState(false);
 
@@ -18,10 +23,22 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
 
   const handleFav = async () => {
     const res = await toggleFavorite(course.id);
-    if (res.message) {
-      setToastMsg(res.message);
+    if (res.key) {
+      setToastMsg(t(res.key));
       setTimeout(() => setToastMsg(null), 3000);
     }
+  };
+
+  const handleCompare = () => {
+    const res = toggleCompare(course.id);
+    const key =
+      res === "added"
+        ? "compare.added"
+        : res === "removed"
+        ? "compare.removedMsg"
+        : "compare.max";
+    setToastMsg(t(key));
+    setTimeout(() => setToastMsg(null), 3000);
   };
 
   const handleShare = async () => {
@@ -32,7 +49,7 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
         return;
       }
       await navigator.clipboard.writeText(url);
-      setToastMsg("تم نسخ رابط الكورس");
+      setToastMsg(t("detail.copied"));
       setTimeout(() => setToastMsg(null), 3000);
     } catch {
       // ألغى المستخدم المشاركة أو فشل النسخ
@@ -46,16 +63,16 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
         className="pointer-events-none absolute -top-16 right-0 h-64 w-64 rounded-full bg-brand-gradient opacity-[0.3] blur-[110px]"
       />
       {toastMsg && (
-        <div className="fixed bottom-5 left-5 z-50 bg-ink-800 border border-white/[0.09] text-stone-100 text-sm px-4 py-3 rounded-xl shadow-soft">
+        <div className="fixed bottom-5 left-5 z-50 bg-ink-800 border border-edge/[0.09] text-stone-100 text-sm px-4 py-3 rounded-xl shadow-soft">
           {toastMsg}
         </div>
       )}
 
       <nav className="flex items-center gap-2 text-sm text-stone-500">
         <Link href="/courses" className="hover:text-stone-200 transition-colors">
-          الكورسات
+          {t("detail.courses")}
         </Link>
-        <ChevronLeft className="w-3.5 h-3.5" />
+        <ChevronLeft className="w-3.5 h-3.5 ltr:rotate-180" />
         <span className="text-stone-300 truncate max-w-[60vw]">{course.name}</span>
       </nav>
 
@@ -71,8 +88,8 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-950/60 via-ink-950/10 to-transparent" />
                 {isSubscribed && (
-                  <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-brand-gradient backdrop-blur text-white text-xs font-semibold ring-1 ring-white/20">
-                    مشترك
+                  <span className="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-brand-gradient backdrop-blur text-white text-xs font-semibold ring-1 ring-white/20">
+                    {t("card.subscribed")}
                   </span>
                 )}
               </div>
@@ -85,17 +102,29 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={handleShare}
-                  className="p-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-400 hover:text-stone-100 hover:bg-white/[0.06] transition-colors"
-                  title="مشاركة الكورس"
-                  aria-label="مشاركة الكورس"
+                  className="p-2.5 rounded-xl border border-edge/[0.09] bg-edge/[0.03] text-stone-400 hover:text-stone-100 hover:bg-edge/[0.06] transition-colors"
+                  title={t("detail.share")}
+                  aria-label={t("detail.share")}
                 >
                   <Share2 className="w-5 h-5" />
                 </button>
                 <button
+                  onClick={handleCompare}
+                  className={`p-2.5 rounded-xl border transition-colors ${
+                    inCompare
+                      ? "border-transparent bg-brand-gradient text-white"
+                      : "border-edge/[0.09] bg-edge/[0.03] text-stone-400 hover:text-stone-100 hover:bg-edge/[0.06]"
+                  }`}
+                  title={inCompare ? t("compare.remove") : t("compare.add")}
+                  aria-label={inCompare ? t("compare.remove") : t("compare.add")}
+                >
+                  <GitCompare className="w-5 h-5" />
+                </button>
+                <button
                   onClick={handleFav}
-                  className="p-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-400 hover:text-stone-100 hover:bg-white/[0.06] transition-colors"
-                  title="إضافة للمفضلة"
-                  aria-label="إضافة للمفضلة"
+                  className="p-2.5 rounded-xl border border-edge/[0.09] bg-edge/[0.03] text-stone-400 hover:text-stone-100 hover:bg-edge/[0.06] transition-colors"
+                  title={t("detail.addFav")}
+                  aria-label={t("detail.addFav")}
                 >
                   <Heart
                     className={`w-5 h-5 ${
@@ -118,7 +147,7 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
                 onClick={() => setExpandedDesc((v) => !v)}
                 className="mt-2 inline-flex items-center gap-1 text-sm text-brand-300 hover:text-brand-200 transition-colors"
               >
-                {expandedDesc ? "عرض أقل" : "اقرأ المزيد"}
+                {expandedDesc ? t("detail.showLess") : t("detail.readMore")}
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${
                     expandedDesc ? "rotate-180" : ""
@@ -128,19 +157,19 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
             )}
 
             <dl className="mt-6 flex flex-wrap gap-3 text-sm">
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-ink-850/60 px-3.5 py-2">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-edge/[0.07] bg-ink-850/60 px-3.5 py-2">
                 <Clock className="w-4 h-4 text-brand-300" />
-                <dt className="text-stone-500">المدة</dt>
-                <dd className="text-stone-200">{course.time || "مرن"}</dd>
+                <dt className="text-stone-500">{t("detail.duration")}</dt>
+                <dd className="text-stone-200">{course.time || t("common.flexible")}</dd>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-ink-850/60 px-3.5 py-2">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-edge/[0.07] bg-ink-850/60 px-3.5 py-2">
                 <PlayCircle className="w-4 h-4 text-brand-300" />
-                <dt className="text-stone-500">الدروس</dt>
+                <dt className="text-stone-500">{t("detail.lessons")}</dt>
                 <dd className="text-stone-200">{course.lessonsCount}</dd>
               </div>
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/[0.07] bg-ink-850/60 px-3.5 py-2">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-edge/[0.07] bg-ink-850/60 px-3.5 py-2">
                 <Eye className="w-4 h-4 text-brand-300" />
-                <dt className="text-stone-500">المشاهدات</dt>
+                <dt className="text-stone-500">{t("detail.views")}</dt>
                 <dd className="text-stone-200">{course.value || "0"}</dd>
               </div>
             </dl>
@@ -148,25 +177,25 @@ export default function CourseDetailClient({ course }: { course: CourseItem }) {
 
           <div className="space-y-4">
             <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-lg font-semibold text-stone-50">المحتوى</h2>
+              <h2 className="text-lg font-semibold text-stone-50">{t("detail.content")}</h2>
               {!isSubscribed && (
                 <span className="text-xs text-stone-500 flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5" />
-                  عرض المنهج فقط
+                  {t("detail.previewOnly")}
                 </span>
               )}
             </div>
 
             {course.lessons.length === 0 ? (
-              <p className="text-sm text-stone-500 rounded-2xl border border-white/[0.07] p-6">
-                قائمة الدروس هتتضاف قريباً.
+              <p className="text-sm text-stone-500 rounded-2xl border border-edge/[0.07] p-6">
+                {t("detail.noLessons")}
               </p>
             ) : (
-              <div className="rounded-2xl border border-white/[0.07] bg-ink-850/50 surface overflow-hidden divide-y divide-white/[0.05]">
+              <div className="rounded-2xl border border-edge/[0.07] bg-ink-850/50 surface overflow-hidden divide-y divide-edge/[0.05]">
                 {course.lessons.map((lesson, idx) => (
                   <details key={`${lesson.title}-${idx}`} className="group">
-                    <summary className="flex items-center gap-3 px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-white/[0.02] transition-colors">
-                      <span className="w-6 h-6 rounded-lg bg-white/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0">
+                    <summary className="flex items-center gap-3 px-4 py-3.5 cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-edge/[0.02] transition-colors">
+                      <span className="w-6 h-6 rounded-lg bg-edge/[0.04] text-xs font-semibold text-stone-400 flex items-center justify-center tabular-nums shrink-0">
                         {idx + 1}
                       </span>
                       <span className="text-sm text-stone-200 flex-1">
