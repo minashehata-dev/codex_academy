@@ -183,7 +183,7 @@ export default async function HomePage() {
               className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm text-stone-400 hover:text-stone-100 transition-colors"
             >
               <Download className="w-4 h-4" />
-              تحميل التطبيق
+              تحميل المنصة
             </a>
           </div>
         </div>

@@ -55,7 +55,7 @@ export default function Footer() {
               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-stone-100 hover:bg-white/[0.06] transition-colors w-fit"
             >
               <Download className="w-4 h-4" />
-              تحميل التطبيق
+              تحميل المنصة
             </a>
           </div>
         </div>

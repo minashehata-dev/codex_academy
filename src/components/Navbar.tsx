@@ -59,7 +59,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm leading-none transition-colors ${
+                  className={`inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm transition-colors ${
                     isActive
                       ? "text-stone-50 bg-brand-gradient-soft ring-1 ring-brand-400/25"
                       : "text-stone-400 hover:text-stone-100 hover:bg-white/[0.04]"
@@ -82,7 +82,7 @@ export default function Navbar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ابحث عن كورس أو تقنية"
               aria-label="البحث في الكورسات"
-              className="w-full h-10 bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 text-sm leading-none text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 focus:bg-ink-800 transition-colors"
+              className="w-full h-10 bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60 focus:bg-ink-800 transition-colors"
             />
           </form>
 
@@ -91,10 +91,10 @@ export default function Navbar() {
               href={PLAY_STORE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-lg border border-brand-400/30 bg-brand-gradient-soft px-3.5 py-2 text-sm font-medium leading-none text-stone-100 shadow-soft transition-all hover:border-brand-400/60 hover:brightness-110"
+              className="group relative inline-flex items-center justify-center h-10 min-w-[10.5rem] rounded-lg bg-brand-gradient px-4 text-sm font-semibold text-white shadow-glow-brand transition-all hover:brightness-110"
             >
-              <Download className="w-4 h-4 text-brand-200 transition-transform group-hover:scale-110" />
-              تحميل المنصة
+              <span className="leading-none">تحميل المنصة</span>
+              <Download className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white transition-transform group-hover:scale-110" />
             </a>
 
             {user ? (
@@ -131,13 +131,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm leading-none text-stone-300 hover:text-white hover:bg-white/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-white/[0.05] transition-colors"
                 >
                   دخول
                 </Link>
                 <Link
                   href="/signup"
-                  className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-sm font-semibold leading-none bg-brand-gradient text-white hover:brightness-110 transition shadow-glow-brand"
+                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm font-semibold bg-brand-gradient text-white hover:brightness-110 transition shadow-glow-brand"
                 >
                   حساب جديد
                 </Link>
@@ -166,7 +166,7 @@ export default function Navbar() {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ابحث عن كورس أو تقنية"
               aria-label="البحث في الكورسات"
-              className="w-full bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 py-2.5 text-sm leading-none text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60"
+              className="w-full h-10 bg-ink-800/60 border border-white/[0.07] rounded-lg pr-9 pl-3 text-sm text-stone-100 placeholder:text-stone-500 focus:outline-none focus:border-brand-500/60"
             />
           </form>
 
@@ -181,7 +181,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`inline-flex items-center justify-center px-3 py-2.5 rounded-lg text-sm leading-none transition-colors ${
+                  className={`inline-flex items-center justify-center h-11 px-3.5 rounded-lg text-sm transition-colors ${
                     isActive
                       ? "text-stone-50 bg-brand-gradient-soft ring-1 ring-brand-400/25"
                       : "text-stone-300 hover:bg-white/[0.04]"
