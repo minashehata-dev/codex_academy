@@ -104,3 +104,52 @@ body {
     transparent
   );
 }
+
+/* ===== أنيميشن خفيف ===== */
+
+/* ظهور تدريجي لأعلى عند الدخول للشاشة */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal--in {
+  opacity: 1;
+  transform: none;
+}
+
+/* طفو ناعم (لإضاءة الخلفية في الهيرو) */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+.animate-float-soft-slow {
+  animation: float-soft 12s ease-in-out infinite;
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .animate-float-soft,
+  .animate-float-soft-slow {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

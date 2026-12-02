@@ -39,7 +39,7 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
   return (
     <Link
       href={`/courses/${encodeURIComponent(course.id)}`}
-      className="relative flex flex-col rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 transition-colors"
+      className="group relative flex flex-col rounded-2xl border border-white/[0.07] bg-ink-850/60 surface overflow-hidden hover:bg-ink-800/70 hover:border-white/[0.14] hover:-translate-y-1 hover:shadow-card transition-all duration-300"
     >
       <div className="relative h-44 w-full bg-ink-800 overflow-hidden">
         {course.image ? (
@@ -48,7 +48,7 @@ export default function CourseCard({ course, onNotify }: CourseCardProps) {
             alt={course.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center text-stone-500 text-sm">

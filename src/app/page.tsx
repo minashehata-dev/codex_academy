@@ -19,6 +19,7 @@ import {
 import { PLAY_STORE_URL } from "@/lib/auth-errors";
 import SliderCarousel from "@/components/SliderCarousel";
 import CourseCard from "@/components/CourseCard";
+import Reveal from "@/components/Reveal";
 
 export const revalidate = 300;
 
@@ -117,18 +118,18 @@ export default async function HomePage() {
       <section className="relative grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center pt-12 pb-14 lg:pt-16 lg:pb-16">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 right-[-12%] h-[26rem] w-[26rem] rounded-full bg-brand-gradient opacity-[0.32] blur-[110px]"
+          className="pointer-events-none absolute -top-24 right-[-12%] h-[26rem] w-[26rem] rounded-full bg-brand-gradient opacity-[0.32] blur-[110px] animate-float-soft"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute top-1/3 left-[-10%] h-[20rem] w-[20rem] rounded-full bg-brand-400/25 blur-[120px]"
+          className="pointer-events-none absolute top-1/3 left-[-10%] h-[20rem] w-[20rem] rounded-full bg-brand-400/25 blur-[120px] animate-float-soft-slow"
         />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-grid opacity-[0.35] [mask-image:radial-gradient(70%_60%_at_50%_35%,black,transparent)]"
         />
 
-        <div className="relative space-y-6">
+        <Reveal className="relative space-y-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-gradient-soft px-3 py-1.5 text-xs text-stone-200 backdrop-blur">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-300 shadow-glow" />
             منصة تعليمية للبرمجة والتصميم
@@ -188,13 +189,14 @@ export default async function HomePage() {
               تحميل التطبيق
             </a>
           </div>
-        </div>
+        </Reveal>
 
         <SliderCarousel banners={banners} />
       </section>
 
       {/* شريط الأرقام */}
       {stats.length > 0 && (
+        <Reveal>
         <section className="relative rounded-2xl border-gradient overflow-hidden shadow-card">
           <div
             aria-hidden
@@ -222,10 +224,12 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+        </Reveal>
       )}
 
       {/* الأكثر مشاهدة */}
       {trending.length > 0 && (
+        <Reveal>
         <section className="mt-16 space-y-5">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -258,9 +262,11 @@ export default async function HomePage() {
             ))}
           </div>
         </section>
+        </Reveal>
       )}
 
       {/* الكورسات */}
+      <Reveal>
       <section className="mt-16 space-y-5">
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -290,9 +296,11 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+      </Reveal>
 
       {/* المسارات */}
       {frameworks.length > 0 && (
+        <Reveal>
         <section className="mt-16 mb-4 space-y-5">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -323,7 +331,7 @@ export default async function HomePage() {
                 <Link
                   key={track.docId}
                   href={`/courses?q=${encodeURIComponent(track.name)}`}
-                  className="rounded-2xl border border-white/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 transition-colors"
+                  className="group rounded-2xl border border-white/[0.07] bg-ink-850/60 overflow-hidden hover:bg-ink-800/70 hover:border-white/[0.14] hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="h-36 bg-ink-800 overflow-hidden">
                     {track.image && (
@@ -331,7 +339,7 @@ export default async function HomePage() {
                         src={track.image}
                         alt={track.name}
                         loading="lazy"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
                       />
                     )}
                   </div>
@@ -353,9 +361,11 @@ export default async function HomePage() {
             })}
           </div>
         </section>
+        </Reveal>
       )}
 
       {/* الأسئلة الشائعة */}
+      <Reveal>
       <section id="faq" className="mt-16 mb-6 space-y-5 scroll-mt-24">
         <div>
           <p className="text-xs font-semibold text-gradient mb-1.5">
@@ -379,6 +389,7 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }
