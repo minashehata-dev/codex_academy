@@ -130,14 +130,18 @@ export default async function HomePage() {
         />
 
         <div className="relative max-w-2xl space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-gradient-soft px-3 py-1.5 text-xs text-stone-200 backdrop-blur">
+          <span className="relative overflow-hidden inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-gradient-soft px-3 py-1.5 text-xs text-stone-200 backdrop-blur">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shine"
+            />
             <span className="w-1.5 h-1.5 rounded-full bg-brand-300 shadow-glow" />
             <T k="home.badge" />
           </span>
 
           <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-stone-50 leading-[1.25] tracking-tight">
             <T k="home.titleLine1" />
-            <span className="text-gradient"> <T k="home.titleAccent" /></span>
+            <span className="text-gradient animate-text-gradient"> <T k="home.titleAccent" /></span>
           </h1>
 
           <p className="text-base text-stone-400 leading-7 max-w-md">

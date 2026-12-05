@@ -70,7 +70,7 @@ const config: Config = {
       },
       boxShadow: {
         soft: "0 1px 2px rgba(0,0,0,.45), 0 10px 30px -16px rgba(0,0,0,.7)",
-        card: "inset 0 1px 0 rgba(255,255,255,.03), 0 18px 40px -28px rgba(0,0,0,.9)",
+        card: "0 1px 2px rgba(15,23,42,.06), 0 12px 28px -16px rgba(15,23,42,.18)",
         glow: "0 0 0 1px rgba(34,199,155,.45), 0 10px 34px -12px rgba(34,199,155,.55)",
         "glow-brand":
           "0 0 0 1px rgba(34,199,155,.45), 0 18px 48px -14px rgba(34,199,155,.7)",

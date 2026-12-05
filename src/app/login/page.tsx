@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   signInWithEmailAndPassword,
@@ -164,13 +163,6 @@ export default function LoginPage() {
               {loading ? t("login.loading") : t("login.submit")}
             </button>
           </form>
-
-          <p className="text-sm text-stone-500 text-center">
-            {t("login.noAccount")}{" "}
-            <Link href="/signup" className="text-brand-300 hover:underline">
-              {t("login.createAccount")}
-            </Link>
-          </p>
         </div>
       </div>
 

@@ -205,10 +205,40 @@ html.light .surface {
   animation: float-soft 12s ease-in-out infinite;
 }
 
+/* لمعان يمرّ على الشارة */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-160%);
+  }
+  55%,
+  100% {
+    transform: translateX(360%);
+  }
+}
+.animate-shine {
+  animation: shine-sweep 4.5s ease-in-out infinite;
+}
+
+/* تدرّج نصّي متحرّك خفيف */
+@keyframes text-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+.animate-text-gradient {
+  background-size: 200% 100%;
+  animation: text-gradient-shift 6s ease-in-out infinite alternate;
+}
+
 /* احترام تفضيل تقليل الحركة */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-soft,
-  .animate-float-soft-slow {
+  .animate-float-soft-slow,
+  .animate-shine,
+  .animate-text-gradient {
     animation: none !important;
   }
   html {

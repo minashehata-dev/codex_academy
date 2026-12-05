@@ -139,15 +139,9 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm text-stone-300 hover:text-white hover:bg-edge/[0.05] transition-colors"
+                  className="inline-flex items-center justify-center h-10 px-4 rounded-lg text-sm font-semibold bg-brand-gradient text-white hover:brightness-110 transition shadow-glow-brand"
                 >
                   {t("nav.login")}
-                </Link>
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center justify-center h-10 px-3.5 rounded-lg text-sm font-semibold bg-brand-gradient text-white hover:brightness-110 transition shadow-glow-brand"
-                >
-                  {t("nav.signup")}
                 </Link>
               </div>
             )}
@@ -230,16 +224,9 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="inline-flex items-center justify-center px-3 py-2 rounded-lg text-sm text-stone-300 hover:bg-edge/[0.05] transition-colors"
-                >
-                  {t("nav.login")}
-                </Link>
-                <Link
-                  href="/signup"
-                  onClick={() => setMobileMenuOpen(false)}
                   className="inline-flex items-center justify-center px-3.5 py-2 rounded-lg bg-brand-gradient text-white font-semibold text-sm"
                 >
-                  {t("nav.signup")}
+                  {t("nav.login")}
                 </Link>
               </>
             )}

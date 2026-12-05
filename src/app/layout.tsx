@@ -73,7 +73,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0a0d12" },
     { media: "(prefers-color-scheme: light)", color: "#f3f6f9" },
   ],
-  colorScheme: "dark light",
+  colorScheme: "light dark",
 };
 
 const siteUrl =
@@ -121,7 +121,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.classList.add('light');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'){document.documentElement.classList.add('light');}}catch(e){}})();`,
           }}
         />
       </head>

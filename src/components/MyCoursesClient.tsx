@@ -50,15 +50,12 @@ export default function MyCoursesClient({
         <p className="text-sm text-stone-500 leading-6">
           {t("my.signInDesc")}
         </p>
-        <div className="flex items-center justify-center gap-3 pt-1">
+        <div className="flex items-center justify-center pt-1">
           <Link
             href="/login"
             className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-brand-gradient text-white font-semibold text-sm hover:brightness-110 transition shadow-glow-brand"
           >
             {t("my.login")}
-          </Link>
-          <Link href="/signup" className="text-sm text-stone-400 hover:text-stone-100 transition-colors">
-            {t("my.createAccount")}
           </Link>
         </div>
       </div>
